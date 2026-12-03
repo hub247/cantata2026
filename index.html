@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050c17">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Cantata 2026">
+<title>Cantata 2026 · V13</title>
+<style>
+:root{--bg:#050c17;--panel:#0e1b2e;--line:#284361;--txt:#f8fafc;--mut:#a8b7ca;--gold:#ffbd18;--green:#31e4ad;--cyan:#29d3ff;--warn:#fb923c;--lil:#c4a5ff;--bass:#29a8ff;--drum:#ff8a24;--safe:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;min-width:300px}
+button,input,select{font:inherit}
+.btn{position:relative;overflow:hidden;min-width:44px;min-height:44px;border:1px solid #3b5b7c;background:#132640;color:#fff;border-radius:12px;font-weight:800;padding:8px 11px;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.btn.on,.btn.primary{background:var(--gold);border-color:var(--gold);color:#152033}
+.btn::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--gold)}
+.btn.holding::after{width:100%;transition:width .9s linear}
+.stick{position:sticky;top:0;z-index:20;background:#050c17f5;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.top{padding:5px 8px;display:grid;grid-template-columns:46px 1fr auto auto;gap:7px;align-items:center;max-width:1100px;margin:auto}
+.head{text-align:center;min-width:0}
+.head b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:16px}
+.head small{color:var(--mut);font-size:12px}
+.rollDot{display:none;color:var(--green);margin-right:6px}
+body.rolling .rollDot{display:inline}
+.key{background:var(--gold);color:#152033;border-radius:11px;font-weight:950;padding:9px 10px;text-align:center;min-width:46px;white-space:nowrap}
+.key.alt{background:var(--warn);box-shadow:0 0 0 2px #fff inset}
+#exitStage{display:none}
+.seg{display:grid;grid-template-columns:1fr 1fr;margin:0 auto 6px;width:calc(100% - 16px);max-width:1084px;background:#0b1829;border:1px solid var(--line);border-radius:12px;padding:3px}
+.seg button{min-height:38px;border:0;border-radius:9px;background:transparent;color:var(--mut);font-weight:900;letter-spacing:.06em;cursor:pointer}
+.seg button.onB{background:var(--gold);color:#152033}
+.seg button.onV{background:var(--lil);color:#1f1140}
+.speed{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:50px;border:1px solid var(--line);border-radius:14px;background:#0b1829;margin:0 auto 7px;width:calc(100% - 16px);max-width:1084px;padding:3px 6px}
+.rollGrp{display:flex;align-items:center;gap:8px;min-width:0}
+.rollBtn{min-width:46px;min-height:42px;padding:4px 10px;font-size:16px}
+.rollBtn.on{background:var(--green);border-color:var(--green);color:#062018}
+.speed .lbl{color:var(--mut);font-size:13px;font-weight:800;white-space:nowrap}
+body.rolling .speed .lbl{color:var(--green)}
+.spctl{display:flex;align-items:center;gap:6px}
+.spbtn{min-width:42px;min-height:42px;padding:4px 8px;font-size:18px}
+.spwrap{display:flex;align-items:center;gap:2px;font-weight:900}
+.spin{width:62px;min-height:42px;text-align:center;background:#071423;color:#fff;border:1px solid #486887;border-radius:10px;font-weight:900;-moz-appearance:textfield;appearance:textfield}
+.spin::-webkit-inner-spin-button,.spin::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.altBanner{display:none;background:#3a2410;border-top:1px solid var(--warn);color:#fed7aa;font-weight:800;font-size:13px;text-align:center;padding:5px 8px}
+.altBanner.show{display:block}
+.main{max-width:1100px;margin:auto;padding:8px 8px calc(84px + var(--safe))}
+.legend{display:flex;gap:14px;align-items:center;font-size:11px;color:var(--mut);margin:0 4px 8px;flex-wrap:wrap}
+.lg{display:flex;gap:5px;align-items:center;font-weight:800}
+.sw{width:22px;height:4px;border-radius:4px;display:inline-block}
+.sw.bass{background:var(--bass)}.sw.drum{background:var(--drum)}
+.paper{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px 12px;min-height:60vh}
+#sheetMusic{font-size:17px;line-height:1.2}
+.row{position:relative;padding-left:20px;margin:0 0 .55em}
+.rails{position:absolute;left:2px;top:0;bottom:-.55em;display:flex;gap:4px}
+.rail{width:4px;border-radius:3px;opacity:.12}
+.rail.bass{background:var(--bass)}.rail.drum{background:var(--drum)}
+.rail.on{opacity:1}
+body.noInst .rails{display:none}
+body.noInst .row{padding-left:0}
+.w{display:inline-flex;white-space:nowrap;vertical-align:bottom}
+.sg{display:inline-flex;flex-direction:column;position:relative}
+.sg.ov{padding-top:1.2em}
+.sg.ov .ch{position:absolute;left:0;top:0}
+.ch{white-space:pre;color:var(--gold);font-weight:800;min-height:1.2em;line-height:1.2}
+.ch.has{padding-right:.3em}
+.ly{white-space:pre;line-height:1.3}
+.cl{white-space:pre-wrap;color:var(--gold);font-weight:800}
+.lab{color:var(--cyan);font-weight:800}
+.blank{height:.7em}
+.ev{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.04em;border:1px solid #7896b8;color:#d5e8ff;background:#0a1626;border-radius:7px;padding:2px 7px;margin:2px 0 6px 20px}
+body.noInst .ev{display:none}
+.card{white-space:pre-wrap;line-height:1.55;background:#0a1626;border:1px solid var(--line);border-radius:12px;padding:12px;margin:0 0 14px}
+.card h3{margin:0 0 6px;font-size:.85em;color:var(--green);letter-spacing:.04em}
+.vhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.vsel{min-height:42px;background:#0b1829;color:#fff;border:1px solid #6b5aa8;border-radius:10px;padding:6px 10px;font-weight:800}
+.vlead{color:var(--mut);font-size:13px}
+.vsec{border-top:1px solid #23344f;padding:10px 0 12px}
+.vsec:first-child{border-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:7px}
+.chip{font-size:11.5px;font-weight:900;letter-spacing:.03em;text-transform:uppercase;background:#1d1838;color:var(--lil);border-radius:7px;padding:4px 8px}
+.chip i{font-style:normal;font-weight:700;text-transform:none;color:#d9ccff;letter-spacing:0}
+.chip.me{background:var(--lil);color:#1f1140}
+.chip.me i{color:#2d1a60}
+.vlines{white-space:pre-wrap;line-height:1.5;color:#cbd5e1}
+.vsec.mine .vlines{color:#fff;font-weight:700}
+.vsec.mine{background:linear-gradient(90deg,#8b5cf61f,transparent 70%);border-left:3px solid var(--lil);padding-left:10px;border-radius:4px}
+body.hasVoice .vsec:not(.mine) .vlines{opacity:.55}
+.valert{color:#fb7185;font-weight:900;margin:2px 0 6px}
+.vnote{color:var(--mut);font-size:13px;margin-bottom:10px}
+body.vocal .bandOnly{display:none!important}
+body:not(.vocal) .vocalOnly{display:none!important}
+body.vocal #play.primary{background:var(--lil);border-color:var(--lil);color:#1f1140}
+.bottom{position:fixed;z-index:25;left:50%;transform:translateX(-50%);bottom:calc(5px + var(--safe));width:min(1080px,calc(100% - 12px));height:62px;background:#0e1b2ef5;border:1px solid #3b5b7c;border-radius:16px;display:grid;grid-template-columns:48px 48px 1fr 48px;gap:6px;align-items:center;padding:6px;box-shadow:0 8px 30px #000b;transition:opacity .35s}
+.hide{opacity:0!important;pointer-events:none!important}
+.mini{text-align:center;min-width:0}
+.mini b{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini small{color:var(--mut)}
+.shade{display:none;position:fixed;inset:0;z-index:40;background:#000a}
+.shade.open{display:block}
+.sheet{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:min(600px,100%);max-height:90vh;overflow:auto;background:#0c192b;border-top:1px solid #4c6c91;border-radius:20px 20px 0 0;padding:12px 14px calc(18px + var(--safe))}
+.sheet h3{margin:16px 0 8px;font-size:15px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.frow{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.songBtn{width:100%;text-align:left;margin:3px 0}
+.songBtn.cur{border-color:var(--cyan);background:#15304c}
+.switch{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#0a1626;border:1px solid var(--line);padding:10px;border-radius:12px}
+.switch input{width:22px;height:22px;flex:none}
+.bpm{width:66px;min-height:44px;text-align:center;background:#071423;color:#fff;border:1px solid #486887;border-radius:10px}
+.seek{width:100%;accent-color:var(--gold)}
+.beats{display:flex;gap:5px}
+.beats i{width:12px;height:12px;border-radius:50%;background:#42536b}
+.beats i.on{background:var(--gold)}
+.small{color:var(--mut);font-size:13px}
+.toast{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:90;background:#0c192bf2;border:1px solid var(--gold);color:#fff;font-weight:800;border-radius:14px;padding:14px 18px;text-align:center;display:none;max-width:86vw}
+.toast.show{display:block}
+.modal{display:none;position:fixed;inset:0;z-index:70;background:#000c;align-items:center;justify-content:center;padding:14px}
+.modal.open{display:flex}
+.mbox{width:min(480px,100%);max-height:88vh;overflow:auto;background:#0c192b;border:1px solid #4c6c91;border-radius:18px;padding:18px 16px;box-shadow:0 20px 60px #000}
+.mbox h2{margin:0 0 4px;font-size:19px}
+.mbox .sub{color:var(--mut);font-size:13px;margin:0 0 12px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.steps li{display:grid;grid-template-columns:42px 1fr;gap:10px;align-items:start;background:#0a1626;border:1px solid var(--line);border-radius:12px;padding:9px}
+.steps .ic{background:#132640;border:1px solid #3b5b7c;border-radius:10px;text-align:center;font-weight:900;padding:6px 0;color:var(--gold);white-space:nowrap}
+.steps b{display:block;font-size:14px}
+.steps span{color:#d6deea;font-size:13px;line-height:1.4}
+.tip{margin-top:10px;background:#3a2410;border:1px solid var(--warn);color:#fed7aa;border-radius:12px;padding:9px;font-size:13px}
+.mact{display:grid;gap:8px;margin-top:14px}
+.howto{display:none;margin-top:4px;background:#0a1626;border:1px solid var(--line);border-radius:12px;padding:10px;font-size:14px;line-height:1.55}
+.howto.show{display:block}
+.appicon{width:56px;height:56px;border-radius:14px;background:var(--gold);color:#152033;display:grid;place-items:center;font-size:30px;margin-bottom:10px}
+body.stage .top{grid-template-columns:1fr auto auto;padding:3px 8px}
+body.stage #menuBtn,body.stage #stageBtn,body.stage .head small{display:none}
+body.stage #exitStage{display:block;min-width:38px;min-height:38px;padding:4px 8px;background:transparent;border-color:#2a3f58;color:var(--mut)}
+body.stage .head{text-align:left}
+body.stage .head b{font-size:15px}
+body.stage .key{padding:5px 9px}
+body.stage .seg{display:none}
+body.stage .speed{min-height:44px;margin-bottom:5px}
+body.stage .main{max-width:none;padding:4px 6px calc(70px + var(--safe))}
+body.stage .paper{background:transparent;border:none;padding:6px 4px;min-height:80vh}
+body.stage .bottom{width:auto;grid-template-columns:52px 52px 52px;height:58px;background:#0e1b2ecc;gap:10px;padding:5px 8px}
+body.stage .mini{display:none}
+body.stage .bottom .btn{background:#13264099}
+body.stage .bottom .btn.primary{background:var(--gold)}
+body.stage.vocal .bottom .btn.primary{background:var(--lil)}
+@media(max-width:480px){.main{padding-left:5px;padding-right:5px}.paper{padding:12px 8px}.head b{font-size:15px}.speed .lbl{font-size:12px}.speed,.seg{width:calc(100% - 10px)}}
+@media(max-width:360px){.speed .lbl{display:none}}
+:focus-visible{outline:3px solid #7dd3fc;outline-offset:2px}
+</style>
+</head>
+<body>
+<div id="toast" class="toast" role="status"></div>
+<div class="stick" id="stickTop">
+  <header class="top">
+    <button id="menuBtn" class="btn" type="button" aria-label="Menu">☰</button>
+    <div class="head"><b><span id="rollDot" class="rollDot">↧</span><span id="title">Carregando...</span></b><small id="pos"></small></div>
+    <button id="stageBtn" class="btn" type="button" aria-label="Modo palco" title="Modo palco"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    <div id="keyBox" class="key">—</div>
+    <button id="exitStage" class="btn" type="button" aria-label="Sair do modo palco">✕</button>
+  </header>
+  <div class="seg" role="tablist" aria-label="Banda ou vocal">
+    <button id="roleBand" type="button" role="tab">BANDA</button>
+    <button id="roleVocal" type="button" role="tab">VOCAL</button>
+  </div>
+  <section class="speed" id="speedBar" aria-label="Rolagem automática">
+    <div class="rollGrp">
+      <button id="rollBtn" class="btn rollBtn" type="button" aria-label="Rolar ou pausar a página">▶</button>
+      <span id="rollLbl" class="lbl">Rolagem</span>
+    </div>
+    <div class="spctl">
+      <button id="spDown" class="btn spbtn" type="button" aria-label="Diminuir velocidade">−</button>
+      <label class="spwrap"><input id="spIn" class="spin" type="number" inputmode="numeric" min="10" max="800" step="10" aria-label="Velocidade da rolagem em porcentagem">%</label>
+      <button id="spUp" class="btn spbtn" type="button" aria-label="Aumentar velocidade">+</button>
+    </div>
+  </section>
+  <div id="altBanner" class="altBanner"></div>
+</div>
+<main class="main" id="mainArea">
+  <div id="legend" class="legend bandOnly"><span class="lg"><i class="sw bass"></i>BAIXO</span><span class="lg"><i class="sw drum"></i>BATERIA</span><span>faixa acesa = toca</span></div>
+  <div class="vhead vocalOnly"><label class="small" for="voiceSel">Minha voz:</label><select id="voiceSel" class="vsel"></select><span id="vlead" class="vlead"></span></div>
+  <article class="paper"><div id="sheetMusic"></div></article>
+</main>
+<nav class="bottom" id="bottomBar">
+  <button id="prev" class="btn" type="button" aria-label="Música anterior">‹</button>
+  <button id="play" class="btn primary" type="button" aria-label="Tocar música">▶</button>
+  <div class="mini"><b id="mini"></b><small id="time">0:00 / 0:00</small></div>
+  <button id="next" class="btn" type="button" aria-label="Próxima música">›</button>
+</nav>
+<div id="shade" class="shade">
+  <section class="sheet" role="dialog" aria-modal="true">
+    <div class="frow" style="justify-content:space-between"><b>Ajustes</b><button id="closeBtn" class="btn" type="button">✕</button></div>
+    <button id="stageBtn2" class="btn primary" type="button" style="width:100%;margin-top:12px">Entrar no modo palco</button>
+    <div class="grid" style="margin-top:8px"><button id="helpBtn" class="btn" type="button">❓ Como usar</button><button id="installBtn" class="btn" type="button">📲 Tela inicial</button></div>
+    <div class="bandOnly">
+      <h3>O que mostrar</h3>
+      <div class="grid">
+        <button class="btn mode" data-mode="chart" type="button">🎸 Cifra + letra</button>
+        <button class="btn mode" data-mode="all" type="button">⭐ Tudo</button>
+        <button class="btn mode" data-mode="chords" type="button">🎹 Só cifra</button>
+        <button class="btn mode" data-mode="lyrics" type="button">🎤 Só letra</button>
+        <button class="btn mode" data-mode="guide" type="button">🗺 Guia</button>
+        <button class="btn mode" data-mode="map" type="button">📋 Mapa</button>
+      </div>
+      <h3>Instrumentos</h3>
+      <label class="switch"><span><b>Mostrar Baixo e Bateria</b><br><span class="small">Faixas laterais e avisos de entrada e saída</span></span><input id="showInst" type="checkbox"></label>
+    </div>
+    <div class="vocalOnly">
+      <h3>Minha voz</h3>
+      <select id="voiceSel2" class="vsel" style="width:100%"></select>
+    </div>
+    <h3>Tom (meio em meio tom)</h3>
+    <div class="frow"><button id="toneDown" class="btn" type="button">−½</button><div id="toneNow" class="key">—</div><button id="toneUp" class="btn" type="button">+½</button><button id="toneReset" class="btn" type="button">↺ Original</button></div>
+    <div id="toneInfo" class="small" style="margin-top:6px"></div>
+    <h3>Músicas</h3>
+    <div id="songList"></div>
+    <h3>Leitura</h3>
+    <div class="frow"><button id="fontDown" class="btn" type="button">A−</button><button id="fontUp" class="btn" type="button">A+</button></div>
+    <h3>Ensaio</h3>
+    <input id="seek" class="seek" type="range" min="0" max="1000" value="0" aria-label="Posição do áudio">
+    <div class="frow" style="margin-top:8px"><button id="back" class="btn" type="button">−10s</button><button id="fwd" class="btn" type="button">+10s</button></div>
+    <div class="frow" style="margin-top:8px"><span class="small">BPM</span><button id="bpmDown" class="btn" type="button">−</button><input id="bpm" class="bpm" type="number" min="30" max="240" inputmode="numeric"><button id="bpmUp" class="btn" type="button">+</button><button id="tap" class="btn" type="button">TAP</button></div>
+    <div class="frow" style="margin-top:8px"><button id="metro" class="btn" type="button">♩ Metrônomo</button><div class="beats"><i></i><i></i><i></i><i></i></div></div>
+    <div id="durInfo" class="small" style="margin-top:8px"></div>
+    <p class="small" style="margin-top:14px">Pedal Bluetooth de virar página: liga e pausa a rolagem. Barra de espaço: toca e pausa a música.</p>
+  </section>
+</div>
+<div id="tutModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="tutTitle">
+  <div class="mbox">
+    <h2 id="tutTitle">🎼 Como usar o app</h2>
+    <p class="sub">Cantata 2026 · Olinda</p>
+    <ul class="steps">
+      <li><div class="ic">B|V</div><div><b>Banda ou Vocal</b><span>No topo, escolha BANDA (cifra e letra) ou VOCAL (mapa vocal). A escolha fica salva.</span></div></li>
+      <li><div class="ic">▶</div><div><b>Tocar a música (rodapé)</b><span>Começa na hora: toca o MP3 e a página desce junto com a música.</span></div></li>
+      <li><div class="ic" style="color:var(--green)">▶</div><div><b>Rolar sem música (topo)</b><span>Liga e pausa só a rolagem da página, sem som. Começa na hora.</span></div></li>
+      <li><div class="ic">− +</div><div><b>Velocidade da rolagem</b><span>100% = a página termina junto com a música. Vai de 10% a 800%, e os passos ficam maiores nas velocidades altas. Fica gravado por música.</span></div></li>
+      <li><div class="ic">🎤</div><div><b>Minha voz</b><span>No modo Vocal, escolha seu nome ou naipe para destacar suas entradas.</span></div></li>
+      <li><div class="ic">⛶</div><div><b>Modo palco</b><span>Tela cheia e tela acesa. Segure ‹ ou › por 1 segundo para trocar de música.</span></div></li>
+    </ul>
+    <div class="tip">Antes da cantata, abra cada música uma vez com internet. Assim a rolagem fica no tempo certo.</div>
+    <div class="mact">
+      <button id="tutClose" class="btn primary" type="button">Fechar</button>
+      <button id="tutNever" class="btn" type="button">Fechar e não mostrar novamente</button>
+    </div>
+  </div>
+</div>
+<div id="insModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="insTitle">
+  <div class="mbox">
+    <div class="appicon">🎼</div>
+    <h2 id="insTitle">Adicionar à tela inicial</h2>
+    <p class="sub">Abra a Cantata como um app, direto pelo ícone, em tela cheia e sem procurar o link.</p>
+    <div id="insHow" class="howto"></div>
+    <div class="mact" id="insActs">
+      <button id="insAdd" class="btn primary" type="button">📲 Adicionar à tela inicial</button>
+      <button id="insClose" class="btn" type="button">Fechar</button>
+      <button id="insNever" class="btn" type="button">Fechar e não mostrar novamente</button>
+    </div>
+    <div class="mact" id="insDoneActs" style="display:none">
+      <button id="insOk" class="btn primary" type="button">Entendi</button>
+    </div>
+  </div>
+</div>
+<audio id="audio" preload="metadata"></audio>
+<script id="songData" type="application/json">[{"id": "o-filho-de-deus", "order": "1", "title": "O Filho de Deus", "artist": "Fhop", "key": "D", "bpm": 78, "seq": "Verso 1 › Refrão › Verso 2 › Refrão › Aleluia › Aleluia › Refrão (2X)", "guide": "Intro e verso 1: teclado e violão, banda fora.\nRefrão 1: baixo entra; bateria só nos pratos.\nVerso 2: groove firme.\nRefrões: força total; cai em “Filho de Deus”.\nAleluia (adoração): baixo e bateria fora; só bumbo no 3º aleluia.\nAleluia (volta): groove firme.\nRefrão final: pratos nos tempos 1-2 e 3-4.", "blocks": [{"t": "pair", "ly": "No princípio era o Verbo", "an": [[0, "D"]], "ev": "BAIXO E BATERIA FORA", "B": 0, "D": 0}, {"t": "pair", "ly": "E o Verbo era Deus", "an": [[8, "G"]], "ev": "", "B": 0, "D": 0}, {"t": "pair", "ly": "Eis que o Verbo se fez carne", "an": [[0, "D"]], "ev": "", "B": 0, "D": 0}, {"t": "pair", "ly": "E viveu entre nós", "an": [[9, "G"]], "ev": "", "B": 0, "D": 0}, {"t": "blank", "ev": "", "B": 0, "D": 0}, {"t": "pair", "ly": "Cheio de graça e verdade", "an": [[0, "A"], [13, "G"]], "ev": "", "B": 0, "D": 0}, {"t": "pair", "ly": "A vida e a luz dos homens", "an": [[0, "A"], [15, "D"]], "ev": "", "B": 0, "D": 0}, {"t": "blank", "ev": "", "B": 0, "D": 0}, {"t": "pair", "ly": "Vinde e cantemos", "an": [[6, "G"]], "ev": "BAIXO E BATERIA ENTRAM", "B": 1, "D": 1}, {"t": "pair", "ly": "A esperança", "an": [[4, "A"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Hoje transborda", "an": [[7, "G"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "A Ele dai glória", "an": [[7, "A"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Eis que uma luz brilhou", "an": [[12, "D/F#"], [21, "G"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Nasceu o Salvador", "an": [[9, "Bm"], [16, "Em"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "O Filho de Deus", "an": [[0, "G"], [5, "A"], [9, "D"]], "ev": "", "B": 1, "D": 1}, {"t": "blank", "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "O povo que andava em trevas", "an": [[0, "D"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Viu uma grande luz", "an": [[6, "G"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Paz entre todos na terra", "an": [[0, "D"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Já nasceu Jesus", "an": [[6, "G"]], "ev": "", "B": 1, "D": 1}, {"t": "blank", "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Cheio de graça e verdade", "an": [[0, "A"], [10, "D/F#"], [21, "G"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "A vida e a luz dos homens", "an": [[0, "A"], [11, "G"], [22, "D"]], "ev": "", "B": 1, "D": 1}, {"t": "blank", "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Vinde e cantemos", "an": [[11, "G"], [14, "D/F#"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "A esperança", "an": [[5, "Bm"], [10, "A"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Hoje transborda", "an": [[8, "D/F#"], [14, "G"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "A Ele dai glória", "an": [[10, "Bm"], [15, "A"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Eis que uma luz brilhou", "an": [[10, "D/F#"], [21, "G"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Nasceu o Salvador", "an": [[9, "Bm"], [14, "Em"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "O Filho de Deus", "an": [[0, "G"], [5, "A"], [12, "D"]], "ev": "", "B": 1, "D": 1}, {"t": "blank", "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Aleluia", "an": [[0, "G"], [4, "A"]], "ev": "BAIXO E BATERIA SAEM", "B": 0, "D": 0}, {"t": "pair", "ly": "Aleluia", "an": [[0, "G"], [4, "A"]], "ev": "", "B": 0, "D": 0}, {"t": "pair", "ly": "Aleluia", "an": [[0, "G"], [4, "A"]], "ev": "", "B": 0, "D": 0}, {"t": "pair", "ly": "O Filho de Deus", "an": [[0, "G"], [4, "A"], [9, "D"]], "ev": "", "B": 0, "D": 0}, {"t": "pair", "ly": "Aleluia", "an": [[0, "G"], [2, "Bm"], [6, "A"]], "ev": "BAIXO E BATERIA VOLTAM", "B": 1, "D": 1}, {"t": "pair", "ly": "Aleluia", "an": [[0, "G"], [2, "Bm"], [6, "A"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Aleluia", "an": [[0, "G"], [2, "Bm"], [6, "A"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "O Filho de Deus", "an": [[0, "G"], [4, "A"], [9, "D"]], "ev": "", "B": 1, "D": 1}, {"t": "blank", "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Vinde e cantemos", "an": [[12, "G"], [14, "D/F#"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "A esperança", "an": [[6, "Bm"], [10, "A"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Hoje transborda", "an": [[9, "D/F#"], [14, "G"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "A Ele dai glória", "an": [[10, "Bm"], [15, "A"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Eis que uma luz brilhou", "an": [[13, "D/F#"], [21, "G"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Nasceu o Salvador", "an": [[9, "Bm"], [14, "Em"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "O Filho de Deus  (2X)", "an": [[0, "G"], [4, "A"], [11, "D"]], "ev": "", "B": 1, "D": 1}]}, {"id": "jesus-e-eterno-daniel", "order": "2", "title": "Jesus É Eterno", "artist": "Daniel de Souza", "key": "C → D", "bpm": 76, "seq": "Intro (teclado) › Verso › Refrão › Intro › Verso › Refrão › Sobe para D › Refrão em D", "guide": "Intro no teclado.\nVerso: suave, bateria no aro.\nRefrão: banda completa com chimbal, caixa e bumbo.\nSobe para D: bateria mantém; baixo e banda marcam em “Jesus é eterno”.", "blocks": [{"t": "lab", "s": "INTRODUÇÃO NO TECLADO", "ev": "", "B": 1, "D": 1}, {"t": "blank", "ev": "", "B": 1, "D": 1}, {"t": "cl", "s": "C F", "ev": "", "B": 1, "D": 1}, {"t": "blank", "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "NO PRINCÍPIO ERA O VERBO", "an": [[0, "C"], [21, "F"], [23, "C"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "E O VERBO ESTAVA COM DEUS", "an": [[18, "F"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "E O VERBO ERA DEUS", "an": [[0, "G"], [15, "C"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "ELE ESTAVA NO PRINCÍPIO COM DEUS", "an": [[19, "F"], [22, "C"], [29, "G"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "TODAS AS COISAS FORAM FEITAS", "an": [[16, "G"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "POR INTERMÉDIO DE__LE           ", "an": [[16, "F"], [19, "C"], [24, "F"], [31, "C"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "E SEM ELE NADA DO QUE FOI FEITO", "an": [[0, "G"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "SE FEZ", "an": [[4, "C"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "JESUS É O VER___BO", "an": [[2, "G/B"], [11, "Am7"], [17, "F"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "JESUS É O VER___BO", "an": [[10, "D7"], [16, "G"]], "ev": "", "B": 1, "D": 1}, {"t": "blank", "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "JESUS É ETERNO", "an": [[4, "C"], [11, "Em7"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "JESUS SEMPRE EXISTIU                ", "an": [[4, "C"], [15, "Em7"], [26, "Am7"], [35, "G"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "POR MEIO DELE TODAS AS COISAS", "an": [[1, "F"], [14, "Em7"], [24, "A7"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "FORAM CRIADAS NO CÉU E NA TERRA", "an": [[0, "Dm7"], [17, "G"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "JESUS É ETERNO", "an": [[4, "C"], [11, "Em7"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "JESUS SEMPRE EXISTIU                ", "an": [[4, "C"], [15, "Em7"], [26, "Am7"], [35, "G"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "ELE É ANTES DE TODAS AS COISAS", "an": [[0, "F"], [16, "Em7"], [25, "A7"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "JESUS É ETERNO", "an": [[1, "Dm7"], [6, "C/E"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "JESUS É O VERBO DE DEUS", "an": [[2, "F7M"], [12, "G"], [20, "C"]], "ev": "", "B": 1, "D": 1}, {"t": "blank", "ev": "", "B": 1, "D": 1}, {"t": "cl", "s": "C F", "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "NO PRINCÍPIO ERA O VERBO", "an": [[0, "C"], [21, "F"], [23, "C"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "E O VERBO ESTAVA COM DEUS", "an": [[18, "F"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "E O VERBO ERA DEUS", "an": [[0, "G"], [15, "C"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "ELE ESTAVA NO PRINCÍPIO COM DEUS", "an": [[19, "F"], [22, "C"], [29, "G"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "TODAS AS COISAS FORAM FEITAS", "an": [[16, "G"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "POR INTERMÉDIO DE__LE           ", "an": [[16, "F"], [19, "C"], [24, "F"], [31, "C"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "E SEM ELE NADA DO QUE FOI FEITO", "an": [[0, "G"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "SE FEZ", "an": [[4, "C"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "JESUS É O VER___BO", "an": [[2, "G/B"], [11, "Am7"], [17, "F"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "JESUS É O VER___BO", "an": [[10, "D7"], [16, "G"]], "ev": "", "B": 1, "D": 1}, {"t": "blank", "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "JESUS É ETERNO", "an": [[4, "C"], [11, "Em7"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "JESUS SEMPRE EXISTIU                ", "an": [[4, "C"], [15, "Em7"], [26, "Am7"], [35, "G"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "POR MEIO DELE TODAS AS COISAS", "an": [[1, "F"], [14, "Em7"], [24, "A7"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "FORAM CRIADAS NO CÉU E NA TERRA", "an": [[0, "Dm7"], [17, "G"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "JESUS É ETERNO", "an": [[4, "C"], [11, "Em7"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "JESUS SEMPRE EXISTIU                ", "an": [[4, "C"], [15, "Em7"], [26, "Am7"], [35, "G"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "ELE É ANTES DE TODAS AS COISAS", "an": [[0, "F"], [16, "Em7"], [25, "A7"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "JESUS É ETERNO", "an": [[1, "Dm7"], [6, "C/E"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "JESUS É O VERBO DE DEUS   ", "an": [[2, "F7M"], [12, "G"], [20, "C"], [25, "D"]], "ev": "", "B": 1, "D": 1}, {"t": "blank", "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "JESUS É ETERNO", "an": [[4, "D"], [11, "F#m7"]], "ev": "SOBE PARA D · BAIXO SÓ MARCA", "B": 1, "D": 1}, {"t": "pair", "ly": "JESUS SEMPRE EXISTIU                  ", "an": [[4, "D"], [15, "F#m7"], [28, "Bm7"], [37, "A"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "POR MEIO DELE TODAS AS COISAS", "an": [[0, "G"], [14, "F#m7"], [24, "B7"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "FORAM CRIADAS NO CÉU E NA TERRA", "an": [[0, "Em7"], [17, "A"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "JESUS É ETERNO", "an": [[4, "D"], [11, "F#m7"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "JESUS SEMPRE EXISTIU                  ", "an": [[4, "D"], [15, "F#m7"], [28, "Bm7"], [37, "A"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "ELE É ANTES DE TODAS AS COISAS", "an": [[0, "G"], [15, "F#m7"], [26, "B7"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "JESUS É ETERNO", "an": [[1, "Em7"], [6, "D/F#"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "JESUS É O VERBO DE DEUS", "an": [[2, "G7M"], [12, "A"], [20, "D"]], "ev": "", "B": 1, "D": 1}]}, {"id": "grande-obra-realizou", "order": "3", "title": "Grande Obra Realizou", "artist": "—", "key": "C", "bpm": 100, "seq": "Introdução (todos) › Parte A (2x) › Parte B (2x)", "guide": "Introdução: todos juntos.\nGuia de dinâmica não enviado.", "blocks": [{"t": "lab", "s": "Introdução todos juntos", "ev": "", "B": 1, "D": 1}, {"t": "blank", "ev": "", "B": 1, "D": 1}, {"t": "cl", "s": "C D# F G", "ev": "", "B": 1, "D": 1}, {"t": "blank", "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Grande obra realizou   ", "an": [[0, "C"], [22, "F"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Pregou, curou, salvou e libertou", "an": [[0, "C"], [19, "F"], [30, "G"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "o inferno quase congelou", "an": [[4, "Am"], [16, "D/F#"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "quando Jesus Chegou (2x)", "an": [[9, "F"], [11, "G"], [17, "C"]], "ev": "", "B": 1, "D": 1}, {"t": "blank", "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Multiplicou", "an": [[0, "F"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Alimentou", "an": [[0, "C"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "alegrou e amou (2x)", "an": [[3, "D/F#"], [12, "G"]], "ev": "", "B": 1, "D": 1}]}, {"id": "porque-me-amou-tanto-assim", "order": "4", "title": "Porque Me Amou Tanto Assim", "artist": "Diante do Trono", "key": "C → D", "bpm": 80, "seq": "Intro › Verso › Refrão › Segunda parte › Passagem › Refrão em D › Final", "guide": "Introdução: todos juntos.\nVerso: banda completa (chimbal, caixa e bumbo).\nRefrão: cresce com ataque, caixa e bumbo.\nSegunda parte: bumbo no tempo, restante no contratempo.\nPassagem ( Am7 Ab7M F G A4 A ) leva para o refrão em D.\nFinal: voz principal e coral alternam.", "blocks": [{"t": "lab", "s": "Introdução todos juntos", "ev": "", "B": 1, "D": 1}, {"t": "blank", "ev": "", "B": 1, "D": 1}, {"t": "cl", "s": "[Intro] Dm7 C F G", "ev": "", "B": 1, "D": 1}, {"t": "cl", "s": "Dm7 Am7 Ab F G", "ev": "", "B": 1, "D": 1}, {"t": "blank", "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Foi no alto de um monte que levantaram a cruz", "an": [[0, "Dm7"], [28, "Am7"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Muita gente se reuniu para ver Jesus", "an": [[1, "F"], [23, "G"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Enquanto uns xingavam e diziam pra Ele descer", "an": [[4, "F"], [26, "C/E"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Ninguém entendia o que Ele tinha vindo fazer", "an": [[4, "Bb"], [13, "F/A"], [28, "G4"], [36, "G"]], "ev": "", "B": 1, "D": 1}, {"t": "blank", "ev": "", "B": 1, "D": 1}, {"t": "cl", "s": "( Am F Dm )", "ev": "", "B": 1, "D": 1}, {"t": "blank", "ev": "", "B": 1, "D": 1}, {"t": "lab", "s": "[Refrão]", "ev": "", "B": 1, "D": 1}, {"t": "blank", "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Por que me amou tanto assim?", "an": [[2, "C"], [8, "G/B"], [16, "Am7"], [22, "F"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Jesus se entregou pra morrer por mim", "an": [[1, "C/E"], [10, "G"], [22, "Gm"], [33, "C7"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Sentiu toda a dor que eu deveria sentir", "an": [[2, "F"], [7, "C/E"], [12, "Dm"], [25, "Am7"], [37, "F"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Na cruz, Jesus me amou  até o fim", "an": [[5, "F"], [12, "G4"], [19, "G"], [28, "Am7"]], "ev": "", "B": 1, "D": 1}, {"t": "blank", "ev": "", "B": 1, "D": 1}, {"t": "cl", "s": "F G", "ev": "", "B": 1, "D": 1}, {"t": "blank", "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "De repente o céu escureceu e a terra tremeu", "an": [[0, "Dm7"], [17, "Am7"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "As pessoas viram que Ele era o Filho de Deus", "an": [[0, "Dm7"], [27, "Am7"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Enquanto estava ali sofrendo, Jesus declarou", "an": [[4, "F"], [31, "C/E"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Que tudo estava terminado", "an": [[5, "Bb"], [16, "F/A"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "A força do pecado acabou", "an": [[3, "G4"], [18, "G"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Ele conseguiu (Ele conseguiu)", "an": [[9, "Dm7"], [23, "F/G"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Destruiu a maldição (uhhhhh)", "an": [[12, "C"], [21, "Am7"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "A missão cumpriu (uhhh ele cumpriu)", "an": [[11, "Dm7"], [31, "G"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "derrotou o mal___e ago___ra", "an": [[11, "Dm7"], [16, "C/E"], [21, "F"], [25, "G"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "as       pesso____as", "an": [[0, "Dm7"], [9, "C/E"], [13, "F"], [18, "G"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Podem ser livres   ", "an": [[11, "Am"], [18, "G/B"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Podem ser felizes", "an": [[13, "F"], [16, "C/E"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "é só crer em Jesus     e no poder da  cruz", "an": [[13, "Dm7"], [23, "G"], [35, "C"]], "ev": "", "B": 1, "D": 1}, {"t": "blank", "ev": "", "B": 1, "D": 1}, {"t": "cl", "s": "( Am7 Ab7M F G A4 A )", "ev": "", "B": 1, "D": 1}, {"t": "blank", "ev": "", "B": 1, "D": 1}, {"t": "lab", "s": "[Refrão]", "ev": "", "B": 1, "D": 1}, {"t": "blank", "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Por que me amou tanto assim?", "an": [[2, "D"], [8, "A/C#"], [16, "Bm7"], [24, "G"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Jesus se entregou pra morrer por mim  ", "an": [[1, "D/F#"], [11, "A"], [31, "Am"], [37, "D7"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Sentiu toda dor", "an": [[3, "G"], [8, "D/F#"], [14, "Em"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "que eu deveria sentir", "an": [[0, "Bm7"], [16, "E/G#"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Na cruz, Jesus me amou   até o fim", "an": [[4, "G"], [9, "A4"], [16, "A"], [29, "Bm7"]], "ev": "", "B": 1, "D": 1}, {"t": "blank", "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Porque me amou  tanto     assim?     ", "an": [[1, "Bm7"], [11, "A/C#"], [26, "G7M"], [36, "A"]], "ev": "", "B": 1, "D": 1}, {"t": "ly", "s": "Na cruz, Jesus me amou   até o fim", "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Porque me amou tanto assim?             ", "an": [[1, "Bm7"], [11, "A/C#"], [23, "G7M"], [36, "A"], [39, "Bm"]], "ev": "", "B": 1, "D": 1}, {"t": "ly", "s": "Na cruz, Jesus me amou   até o fim", "ev": "", "B": 1, "D": 1}, {"t": "blank", "ev": "", "B": 1, "D": 1}, {"t": "cl", "s": "[Final] G A A/C# D", "ev": "", "B": 1, "D": 1}]}, {"id": "jesus-foi-exaltado", "order": "5", "title": "Jesus Foi Exaltado", "artist": "Daniel Souza", "key": "E", "bpm": 88, "seq": "Intro (2X) › Verso › Refrão (2X) › Intro › Verso › Refrão (3X) › Final › Intro", "guide": "Intro: banda completa, solo de guitarra e caixa aberta.\nVerso: suave com aro da bateria.\nRefrão: cresce com banda completa, caixa aberta e prato de ataque.\nFinal: “Damos glórias a Deus pai” e cair no último tempo.", "blocks": [{"t": "cl", "s": "[Intro] E A B", "ev": "", "B": 1, "D": 1}, {"t": "cl", "s": "E A B (2X)", "ev": "", "B": 1, "D": 1}, {"t": "blank", "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Pelo que também", "an": [[0, "E"], [6, "A"], [13, "B"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Deus o exaltou sobremaneira", "an": [[0, "E"], [7, "A"], [11, "B"], [17, "Cº"], [22, "C#m"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "E lhe Deu", "an": [[0, "C#m/B"], [8, "F#/A#"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "O nome que está acima de todo o nome", "an": [[0, "F#m7"], [16, "A/B"], [32, "E"], [34, "A"], [35, "B"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Para que ao nome", "an": [[0, "E"], [6, "A"], [13, "B"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "De Jesus Se dobre", "an": [[0, "E"], [6, "A"], [12, "B"], [16, "Cº"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "todo o joe_______lho", "an": [[7, "C#m7"], [15, "C#m/B"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "No céu", "an": [[1, "F#/A#"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Na terra e debaixo da terra  ", "an": [[1, "F#m7"], [12, "A/B"], [22, "E"], [24, "A"], [28, "B"]], "ev": "", "B": 1, "D": 1}, {"t": "blank", "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "E toda a língua confesse", "an": [[0, "E"], [10, "A"], [19, "B"], [23, "E"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Que jesus cristo é senhor", "an": [[0, "E"], [11, "A"], [22, "B"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Para a glória de deus pai", "an": [[0, "Cº"], [5, "C#m7"], [14, "C#m/B"], [23, "F#/A#"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Para a glória de deus pai (2X)", "an": [[5, "F#m7"], [15, "A/B"]], "ev": "", "B": 1, "D": 1}, {"t": "blank", "ev": "", "B": 1, "D": 1}, {"t": "cl", "s": "[Intro] E A B", "ev": "", "B": 1, "D": 1}, {"t": "cl", "s": "E A B (1X)", "ev": "", "B": 1, "D": 1}, {"t": "blank", "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Pelo que também", "an": [[0, "E"], [6, "A"], [13, "B"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Deus o exaltou sobremaneira", "an": [[0, "E"], [7, "A"], [11, "B"], [17, "Cº"], [22, "C#m"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "E lhe Deu", "an": [[0, "C#m/B"], [8, "F#/A#"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "O nome que está acima de todo o nome", "an": [[0, "F#m7"], [16, "A/B"], [32, "E"], [34, "A"], [35, "B"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Para que ao nome", "an": [[0, "E"], [6, "A"], [13, "B"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "De Jesus Se dobre", "an": [[0, "E"], [6, "A"], [12, "B"], [16, "Cº"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "todo o joe_______lho", "an": [[7, "C#m7"], [15, "C#m/B"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "No céu", "an": [[1, "F#/A#"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Na terra e debaixo da terra  ", "an": [[1, "F#m7"], [12, "A/B"], [22, "E"], [24, "A"], [28, "B"]], "ev": "", "B": 1, "D": 1}, {"t": "blank", "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "E toda a língua confesse", "an": [[0, "E"], [10, "A"], [19, "B"], [23, "E"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Que jesus cristo é senhor", "an": [[0, "E"], [11, "A"], [22, "B"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Para a glória de Deus pai", "an": [[0, "Cº"], [5, "C#m7"], [14, "C#m/B"], [22, "F#/A#"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Para a glória de Deus pai (3X)", "an": [[5, "F#m7"], [15, "A/B"]], "ev": "", "B": 1, "D": 1}, {"t": "blank", "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "E toda a língua confesse", "an": [[0, "E"], [10, "A"], [19, "B"], [23, "E"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Que jesus cristo é Senhor", "an": [[0, "E"], [11, "A"], [22, "B"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Para a glória de Deus pai", "an": [[0, "Cº"], [5, "C#m7"], [14, "C#m/B"], [22, "F#/A#"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Para a glória de Deus pai  ", "an": [[5, "F#m7"], [15, "E/G#"], [23, "A"], [26, "E/G#"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Para a glória de Deus pai   ", "an": [[5, "F#m7"], [15, "E/G#"], [23, "A"], [27, "E/G#"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Damos glórias a Deus pai  ", "an": [[3, "F#m7"], [14, "E/G#"], [21, "A"], [25, "E/G#"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Damos glórias a Deus pai", "an": [[3, "F#m7"], [17, "B"], [22, "E"]], "ev": "", "B": 1, "D": 1}, {"t": "blank", "ev": "", "B": 1, "D": 1}, {"t": "cl", "s": "[Intro] E A B", "ev": "", "B": 1, "D": 1}, {"t": "cl", "s": "E A B (1X)", "ev": "", "B": 1, "D": 1}]}, {"id": "cancao-da-esperanca", "order": "6", "title": "Canção da Esperança", "artist": "—", "key": "G", "bpm": 70, "seq": "Voz e violão", "guide": "Voz e violão.\nBaixo e bateria não tocam.", "blocks": [{"t": "lab", "s": "VOZ E VIOLÃO", "ev": "VOZ E VIOLÃO · BAIXO E BATERIA FORA", "B": 0, "D": 0}, {"t": "blank", "ev": "", "B": 0, "D": 0}, {"t": "pair", "ly": "Tomem o pão e o vinho que são o meu corpo", "an": [[0, "D7/G"], [12, "G"], [24, "D7/G"]], "ev": "", "B": 0, "D": 0}, {"t": "pair", "ly": "E sangue que dou por vocês", "an": [[7, "G"]], "ev": "", "B": 0, "D": 0}, {"t": "pair", "ly": "Lembrem que em breve eu volto", "an": [[0, "D7/G"], [15, "G"]], "ev": "", "B": 0, "D": 0}, {"t": "pair", "ly": "Pra juntos cearmos à mesa no Reino de Deus", "an": [[8, "D7/G"], [21, "G"]], "ev": "", "B": 0, "D": 0}, {"t": "blank", "ev": "", "B": 0, "D": 0}, {"t": "pair", "ly": "Eu sou o pão da vida, da vida", "an": [[0, "C/E"], [7, "D7/F#"], [14, "G"], [22, "C7M/E"]], "ev": "", "B": 0, "D": 0}, {"t": "pair", "ly": "Quem vem a Mim nunca mais terá fome", "an": [[0, "C/E"], [6, "D7/F#"], [15, "G/B"], [22, "C"]], "ev": "", "B": 0, "D": 0}, {"t": "pair", "ly": "Quem crê em Mim não terá sede", "an": [[0, "Am"], [9, "D7"], [17, "D7/G"], [25, "G"]], "ev": "", "B": 0, "D": 0}]}, {"id": "ressureicao", "order": "7", "title": "Ressurreição", "artist": "Projeto Sola", "key": "C", "bpm": 74, "seq": "Intro (2X) › Verso › Pré › Refrão › Intro › Verso › Pré › Refrão › Intro › Pré › Refrão › Refrão › Intro", "guide": "Verso: violão e guitarra; banda marca no fim da frase.\nRefrão 1: banda suave, bateria só no bumbo; cresce no final.\nBateria para no “A morte não O segurou”; volta na intro.\nRefrão final: banda completa.\nÚltima intro: terminar sem a última batida.", "blocks": [{"t": "cl", "s": "[Intro] C G (2X)", "ev": "", "B": 1, "D": 1}, {"t": "blank", "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": " Porque olhar dentre os mortos", "an": [[1, "C"]], "ev": "SÓ VIOLÃO E GUITARRA", "B": 0, "D": 0}, {"t": "pair", "ly": "quem vivo está?", "an": [[11, "G"]], "ev": "", "B": 0, "D": 0}, {"t": "pair", "ly": " Porque procurar no que já foi", "an": [[1, "C"]], "ev": "", "B": 0, "D": 0}, {"t": "pair", "ly": "Aquele que é?", "an": [[11, "G"]], "ev": "", "B": 0, "D": 0}, {"t": "blank", "ev": "", "B": 0, "D": 0}, {"t": "pair", "ly": "Não há mais razão pra chorar", "an": [[7, "Am"], [26, "F"]], "ev": "BANDA ENTRA", "B": 1, "D": 1}, {"t": "blank", "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "A morte não O segurou", "an": [[2, "G"], [12, "Am"]], "ev": "BATERIA PARA", "B": 1, "D": 0}, {"t": "pair", "ly": "A eternidade agora toca aqui", "an": [[2, "Em"], [17, "C"]], "ev": "", "B": 1, "D": 0}, {"t": "pair", "ly": "Luz sobre a escuridão", "an": [[0, "G"], [13, "F"]], "ev": "", "B": 1, "D": 0}, {"t": "pair", "ly": "O Redentor ressuscitou", "an": [[2, "Am"], [13, "C"]], "ev": "", "B": 1, "D": 0}, {"t": "blank", "ev": "", "B": 1, "D": 0}, {"t": "cl", "s": "[Intro] C G (1X)", "ev": "BANDA COMPLETA", "B": 1, "D": 1}, {"t": "blank", "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": " Porque olhar dentre os mortos", "an": [[1, "C"]], "ev": "SÓ VIOLÃO E GUITARRA", "B": 0, "D": 0}, {"t": "pair", "ly": "quem vivo está?", "an": [[11, "G"]], "ev": "", "B": 0, "D": 0}, {"t": "pair", "ly": "Porque procurar no que já foi", "an": [[0, "C"]], "ev": "", "B": 0, "D": 0}, {"t": "pair", "ly": "Aquele que é?", "an": [[11, "G"]], "ev": "", "B": 0, "D": 0}, {"t": "blank", "ev": "", "B": 0, "D": 0}, {"t": "pair", "ly": "Não há mais razão pra chorar", "an": [[4, "Am"], [16, "F"]], "ev": "BANDA ENTRA", "B": 1, "D": 1}, {"t": "blank", "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "A morte não O segurou", "an": [[2, "G"], [12, "Am"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "A eternidade agora toca aqui", "an": [[2, "Em"], [17, "C"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Luz sobre a escuridão", "an": [[0, "G"], [12, "F"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "O Redentor ressuscitou", "an": [[2, "Am"], [13, "C"]], "ev": "", "B": 1, "D": 1}, {"t": "blank", "ev": "", "B": 1, "D": 1}, {"t": "cl", "s": "[Intro] C G (1X)", "ev": "", "B": 1, "D": 1}, {"t": "blank", "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Não há mais razão pra chorar", "an": [[4, "Am"], [24, "F"]], "ev": "BAIXO E BATERIA FORA", "B": 0, "D": 0}, {"t": "blank", "ev": "", "B": 0, "D": 0}, {"t": "pair", "ly": "A morte não O segurou", "an": [[2, "G"], [12, "Am"]], "ev": "BANDA ENTRA", "B": 1, "D": 1}, {"t": "pair", "ly": "A eternidade agora toca aqui", "an": [[2, "Em"], [17, "C"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Luz sobre a escuridão", "an": [[0, "G"], [12, "F"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "O Redentor ressuscitou", "an": [[2, "Am"], [13, "C"]], "ev": "", "B": 1, "D": 1}, {"t": "blank", "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "A morte não O segurou", "an": [[2, "G"], [12, "Am"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "A eternidade agora toca aqui", "an": [[2, "Em"], [17, "C"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Luz sobre a escuridão", "an": [[0, "G"], [12, "F"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "O Redentor ressuscitou", "an": [[0, "Am"], [13, "C"]], "ev": "", "B": 1, "D": 1}, {"t": "blank", "ev": "", "B": 1, "D": 1}, {"t": "cl", "s": "[Intro] C G (1X)", "ev": "", "B": 1, "D": 1}]}, {"id": "maranata", "order": "8", "title": "Maranata", "artist": "Rafael Ramos", "key": "E", "bpm": 72, "seq": "Intro › Verso › Refrão › Interlúdio › Verso › Refrão › Ponte › Refrão final", "guide": "Guia de dinâmica não enviado.", "blocks": [{"t": "cl", "s": "[Intro] C#m A E B/D#", "ev": "", "B": 1, "D": 1}, {"t": "blank", "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "O choro, a dor", "an": [[0, "C#m"], [5, "A"], [12, "E"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Em breve terão fim", "an": [[4, "B"], [15, "C#m"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "A angústia e a tristeza", "an": [[5, "A"], [13, "E"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Em breve cessarão", "an": [[4, "B"], [13, "C#m"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "O Rei em breve voltará", "an": [[3, "A"], [10, "E"], [20, "B"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Sobre as nuvens, todo o olho o verá", "an": [[0, "C#m"], [10, "A"], [18, "E"], [22, "B"], [33, "A"]], "ev": "", "B": 1, "D": 1}, {"t": "blank", "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Maranata, ora vem senhor Jesus", "an": [[5, "E"], [14, "E/G#"], [27, "A"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Sua amada noiva está a te esperar", "an": [[6, "E"], [16, "E/G#"], [31, "A"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Maranata, nosso amado salvador", "an": [[4, "C#m"], [18, "B"], [28, "A"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Volta logo para nos buscar", "an": [[0, "F#m"], [12, "B"]], "ev": "", "B": 1, "D": 1}, {"t": "blank", "ev": "", "B": 1, "D": 1}, {"t": "cl", "s": "C#m A E B", "ev": "", "B": 1, "D": 1}, {"t": "blank", "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "O choro, a dor", "an": [[0, "C#m"], [5, "A"], [12, "E"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Em breve terão fim", "an": [[4, "B"], [15, "C#m"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "A angústia e a tristeza", "an": [[5, "A"], [13, "E"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Em breve cessarão", "an": [[4, "B"], [13, "C#m"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "O Rei em breve voltará", "an": [[3, "A"], [10, "E"], [20, "B"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Sobre as nuvens, todo o olho o verá", "an": [[0, "C#m"], [10, "A"], [18, "E"], [22, "B"], [33, "A"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "todo o olho o verá", "an": [[0, "F#m"], [7, "B"], [17, "A"]], "ev": "", "B": 1, "D": 1}, {"t": "blank", "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Maranata, ora vem senhor Jesus", "an": [[5, "E"], [14, "E/G#"], [27, "A"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Sua amada noiva está a te esperar", "an": [[6, "E"], [16, "E/G#"], [31, "A"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Maranata, nosso amado salvador", "an": [[4, "C#m"], [18, "B"], [28, "A"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Volta logo para nos buscar", "an": [[0, "F#m"], [12, "B"]], "ev": "", "B": 1, "D": 1}, {"t": "blank", "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "O rei está voltando, o rei está voltando", "an": [[0, "E"], [11, "E7"], [23, "A"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "A trombeta está soando", "an": [[7, "B"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "o meu nome a chamar", "an": [[7, "A"], [17, "E"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "O rei está voltando, o rei está voltando", "an": [[2, "E"], [13, "E/D"], [23, "A/C#"], [33, "F#7(b9)/C"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Aleluia, ele vem nos buscar", "an": [[2, "B"], [10, "A"], [13, "E/G#"], [18, "F#m"], [23, "E"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Maranata, ora vem senhor Jesus", "an": [[5, "E"], [14, "E/G#"], [27, "A"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Sua amada noiva está a te esperar", "an": [[6, "E"], [16, "E/G#"], [31, "A"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Maranata, nosso amado salvador", "an": [[4, "C#m"], [18, "B"], [28, "A"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Volta logo para nos buscar", "an": [[0, "F#m"], [11, "B"], [18, "C#m"], [23, "B/D#"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Volta logo para nos buscar", "an": [[0, "F#m"], [11, "B"], [18, "C#m"], [23, "B/D#"]], "ev": "", "B": 1, "D": 1}, {"t": "pair", "ly": "Volta logo para nos buscar", "an": [[0, "F#m"], [11, "B"], [18, "E"]], "ev": "", "B": 1, "D": 1}]}]</script>
+<script id="vocalData" type="application/json">{"o-filho-de-deus": {"lead": "Ester e Giovanna", "sec": [{"p": [{"w": "Ester", "r": "melodia"}], "l": ["No princípio era o Verbo", "E o Verbo era Deus", "Eis que o Verbo se fez carne", "E viveu entre nós"]}, {"p": [{"w": "Ester", "r": "melodia"}, {"w": "Giovanna", "r": "2ª voz"}], "l": ["Cheio de graça e verdade", "A vida e a luz dos homens"]}, {"p": [{"w": "Todos", "r": ""}], "l": ["Vinde e cantemos", "A esperança", "Hoje transborda", "A Ele dai glória", "Eis que uma luz brilhou", "Nasceu o Salvador", "O Filho de Deus"]}, {"p": [{"w": "Giovanna", "r": "melodia"}], "l": ["O povo que andava em trevas", "Viu uma grande luz", "Paz entre todos na terra", "Já nasceu Jesus"]}, {"p": [{"w": "Giovanna", "r": "melodia"}, {"w": "Ester", "r": "2ª voz"}], "l": ["Cheio de graça e verdade", "A vida e a luz dos homens"]}, {"p": [{"w": "Coral", "r": ""}], "l": ["Vinde e cantemos", "A esperança", "Hoje transborda", "A Ele dai glória", "Eis que uma luz brilhou", "Nasceu o Salvador", "O Filho de Deus"]}, {"p": [{"w": "Ester", "r": "melodia"}, {"w": "Coral", "r": "responde o aleluia"}], "l": ["Aleluia (aaaaaaleluia)", "Aleluia (aaaaaaleluia)", "Aleluia (aleluiaaaaa)", "O Filho de Deus"]}, {"p": [{"w": "Ester", "r": "melodia"}, {"w": "Everton", "r": "2ª voz"}, {"w": "Coral", "r": "responde o aleluia"}], "l": ["Aleluia (aaaaaaleluia)", "Aleluia (aaaaaaleluia)", "Aleluia (aleluiaaaaa)", "O Filho de Deus"]}, {"p": [{"w": "Todos", "r": ""}], "l": ["Vinde e cantemos", "A esperança", "Hoje transborda", "A Ele dai glória", "Eis que uma luz brilhou", "Nasceu o Salvador", "O Filho de Deus (2X)"]}]}, "jesus-e-eterno-daniel": {"lead": "Henne", "sec": [{"p": [{"w": "Henne", "r": "melodia"}], "l": ["NO PRINCÍPIO ERA O VERBO", "E O VERBO ESTAVA COM DEUS", "E O VERBO ERA DEUS", "ELE ESTAVA NO PRINCÍPIO COM DEUS", "TODAS AS COISAS FORAM FEITAS", "POR INTERMÉDIO DELE", "E SEM ELE NADA DO QUE FOI FEITO", "SE FEZ", "JESUS É O VERBO", "JESUS É O VERBO"]}, {"p": [{"w": "Soprano", "r": "melodia"}, {"w": "Contralto", "r": "2ª voz até “as coisas”"}, {"w": "Tenor", "r": "melodia"}], "l": ["JESUS É ETERNO", "JESUS SEMPRE EXISTIU", "POR MEIO DELE TODAS AS COISAS", "FORAM CRIADAS NO CÉU E NA TERRA", "JESUS É ETERNO", "JESUS SEMPRE EXISTIU", "ELE É ANTES DE TODAS AS COISAS", "JESUS É ETERNO", "JESUS É O VERBO DE DEUS"]}, {"p": [{"w": "Todos", "r": "uníssono"}], "l": ["NO PRINCÍPIO ERA O VERBO", "E O VERBO ESTAVA COM DEUS", "E O VERBO ERA DEUS", "ELE ESTAVA NO PRINCÍPIO COM DEUS", "TODAS AS COISAS FORAM FEITAS", "POR INTERMÉDIO DELE", "E SEM ELE NADA DO QUE FOI FEITO", "SE FEZ", "JESUS É O VERBO", "JESUS É O VERBO"]}, {"p": [{"w": "Soprano", "r": "melodia"}, {"w": "Contralto", "r": "2ª voz até “as coisas”"}, {"w": "Tenor", "r": "melodia"}], "l": ["JESUS É ETERNO", "JESUS SEMPRE EXISTIU", "POR MEIO DELE TODAS AS COISAS", "FORAM CRIADAS NO CÉU E NA TERRA", "JESUS É ETERNO", "JESUS SEMPRE EXISTIU", "ELE É ANTES DE TODAS AS COISAS", "JESUS É ETERNO", "JESUS É O VERBO DE DEUS"]}, {"alert": "SOBE DE TOM!!!", "p": [{"w": "Soprano", "r": "melodia"}, {"w": "Contralto", "r": "2ª voz até “as coisas”"}, {"w": "Tenor", "r": "melodia"}], "l": ["JESUS É ETERNO", "JESUS SEMPRE EXISTIU", "POR MEIO DELE TODAS AS COISAS", "FORAM CRIADAS NO CÉU E NA TERRA", "JESUS É ETERNO", "JESUS SEMPRE EXISTIU", "ELE É ANTES DE TODAS AS COISAS", "JESUS É ETERNO", "JESUS É O VERBO DE DEUS"]}]}, "porque-me-amou-tanto-assim": {"lead": "Giovanna e Everton", "sec": [{"p": [{"w": "Giovanna", "r": "melodia"}], "l": ["Foi no alto de um monte que levantaram a cruz", "Muita gente se reuniu para ver Jesus", "Enquanto uns xingavam e diziam pra Ele descer", "Ninguém entendia o que Ele tinha vindo fazer"]}, {"p": [{"w": "Giovanna", "r": "melodia"}, {"w": "Everton", "r": "melodia"}, {"w": "Soprano", "r": "melodia"}, {"w": "Contralto", "r": "2ª voz"}], "l": ["Por que me amou tanto assim?", "Jesus se entregou pra morrer por mim", "Sentiu toda a dor que eu deveria sentir", "Na cruz, Jesus me amou até o fim"]}, {"p": [{"w": "Giovanna", "r": "melodia"}, {"w": "Everton", "r": "melodia"}], "l": ["De repente o céu escureceu e a terra tremeu", "As pessoas viram que Ele era o Filho de Deus", "Enquanto estava ali sofrendo, Jesus declarou", "Que tudo estava terminado", "A força do pecado acabou"]}, {"p": [{"w": "Everton", "r": "canta"}, {"w": "Giovanna", "r": "responde"}], "l": ["Ele conseguiu (Ele conseguiu)", "Destruiu a maldição (uhhhhh)", "A missão cumpriu (uhhh ele cumpriu)", "derrotou o mal e agora", "as pessoas"]}, {"p": [{"w": "Everton", "r": "melodia"}, {"w": "Giovanna", "r": "melodia"}, {"w": "Coral", "r": "responde"}], "l": ["Podem ser livres", "Podem ser felizes", "é só crer em Jesus", "e no poder da cruz"]}, {"p": [{"w": "Giovanna", "r": "melodia"}, {"w": "Everton", "r": "melodia"}, {"w": "Soprano", "r": "melodia"}, {"w": "Contralto", "r": "2ª voz"}], "l": ["Por que me amou tanto assim?", "Jesus se entregou pra morrer por mim", "Sentiu toda dor", "que eu deveria sentir", "Na cruz, Jesus me amou até o fim"]}, {"p": [{"w": "Everton", "r": "melodia"}, {"w": "Giovanna", "r": "melodia"}, {"w": "Coral", "r": "responde"}], "l": ["Porque me amou tanto assim?", "Jesus me amou até o fim", "Porque me amou tanto assim?", "Jesus me amou até o fim"]}]}, "jesus-foi-exaltado": {"lead": "Everton", "sec": [{"p": [{"w": "Everton", "r": "melodia"}], "l": ["Pelo que também", "Deus o exaltou sobremaneira", "E lhe Deu", "O nome que está acima de todo o nome", "Para que ao nome", "De Jesus Se dobre", "todo o joelho", "No céu", "Na terra e debaixo da terra"]}, {"p": [{"w": "Everton", "r": "melodia"}, {"w": "Contralto", "r": "2ª voz"}, {"w": "Soprano", "r": "2ª voz"}], "l": ["E toda a língua confesse", "Que jesus cristo é senhor", "Para a glória de deus pai", "Para a glória de deus pai (2X)"]}, {"p": [{"w": "Coral", "r": "uníssono"}], "l": ["Pelo que também", "Deus o exaltou sobremaneira", "E lhe Deu", "O nome que está acima de todo o nome", "Para que ao nome", "De Jesus Se dobre", "todo o joelho", "No céu", "Na terra e debaixo da terra"]}, {"p": [{"w": "Everton", "r": "melodia"}, {"w": "Contralto", "r": "2ª voz"}, {"w": "Soprano", "r": "2ª voz"}], "l": ["E toda a língua confesse", "Que jesus cristo é senhor", "Para a glória de Deus pai", "Para a glória de Deus pai (3X)"]}, {"p": [{"w": "Everton", "r": "melodia"}, {"w": "Contralto", "r": "2ª voz"}, {"w": "Soprano", "r": "2ª voz"}], "l": ["E toda a língua confesse", "Que jesus cristo é Senhor", "Para a glória de Deus pai", "Para a glória de Deus pai"]}, {"p": [{"w": "Everton", "r": "melodia"}, {"w": "Coral", "r": "responde"}], "l": ["Para a glória de Deus pai", "Damos glórias a Deus pai", "Damos glórias a Deus pai"]}]}, "ressureicao": {"lead": "Pedro", "sec": [{"p": [{"w": "Pedro", "r": "melodia"}], "l": ["Porque olhar dentre os mortos", "quem vivo está?", "Porque procurar no que já foi", "Aquele que é?"]}, {"p": [{"w": "Pedro", "r": "melodia"}], "l": ["Não há mais razão pra chorar"]}, {"p": [{"w": "Pedro", "r": "melodia"}, {"w": "Tenor", "r": "melodia"}, {"w": "Contralto", "r": "2ª voz"}, {"w": "Soprano", "r": "2ª voz"}], "l": ["A morte não O segurou", "A eternidade agora toca aqui", "Luz sobre a escuridão", "O Redentor ressuscitou"]}, {"p": [{"w": "Pedro", "r": "melodia"}, {"w": "Tenor", "r": "melodia"}, {"w": "Contralto", "r": "2ª voz"}, {"w": "Soprano", "r": "2ª voz"}], "l": ["Porque olhar dentre os mortos", "quem vivo está?", "Porque procurar no que já foi", "Aquele que é?"]}, {"p": [{"w": "Pedro", "r": "melodia"}], "l": ["Não há mais razão pra chorar"]}, {"p": [{"w": "Pedro", "r": "melodia"}, {"w": "Tenor", "r": "melodia"}, {"w": "Contralto", "r": "2ª voz"}, {"w": "Soprano", "r": "2ª voz"}], "l": ["A morte não O segurou", "A eternidade agora toca aqui", "Luz sobre a escuridão", "O Redentor ressuscitou"]}, {"p": [{"w": "Pedro", "r": "melodia"}], "l": ["Não há mais razão pra chorar"]}, {"p": [{"w": "Pedro", "r": "melodia"}], "l": ["A morte não O segurou"]}, {"p": [{"w": "Pedro", "r": "melodia"}, {"w": "Tenor", "r": "melodia"}, {"w": "Contralto", "r": "2ª voz"}, {"w": "Soprano", "r": "2ª voz"}], "l": ["A eternidade agora toca aqui", "Luz sobre a escuridão", "O Redentor ressuscitou"]}, {"p": [{"w": "Pedro", "r": "melodia"}, {"w": "Tenor", "r": "melodia"}, {"w": "Contralto", "r": "2ª voz"}, {"w": "Soprano", "r": "2ª voz"}], "l": ["A morte não O segurou", "A eternidade agora toca aqui", "Luz sobre a escuridão", "O Redentor ressuscitou"]}]}, "maranata": {"lead": "Everton", "sec": [{"p": [{"w": "Everton", "r": ""}], "l": ["O choro, a dor", "Em breve terão fim", "A angústia e a tristeza", "Em breve cessarão", "O Rei em breve voltará", "Sobre as nuvens, todo o olho o verá"]}, {"p": [{"w": "Everton", "r": ""}], "l": ["Maranata, ora vem senhor Jesus", "Sua amada noiva está a te esperar", "Maranata, nosso amado salvador", "Volta logo para nos buscar"]}, {"p": [{"w": "Everton", "r": ""}], "l": ["O choro, a dor", "Em breve terão fim", "A angústia e a tristeza", "Em breve cessarão", "O Rei em breve voltará", "Sobre as nuvens, todo o olho o verá", "todo o olho o verá"]}, {"p": [{"w": "Everton", "r": ""}], "l": ["Maranata, ora vem senhor Jesus", "Sua amada noiva está a te esperar", "Maranata, nosso amado salvador", "Volta logo para nos buscar"]}, {"p": [{"w": "Everton", "r": ""}], "l": ["O rei está voltando, o rei está voltando", "A trombeta está soando", "o meu nome a chamar", "O rei está voltando, o rei está voltando", "Aleluia, ele vem nos buscar"]}, {"p": [{"w": "Everton", "r": ""}], "l": ["Maranata, ora vem senhor Jesus", "Sua amada noiva está a te esperar", "Maranata, nosso amado salvador", "Volta logo para nos buscar", "Volta logo para nos buscar", "Volta logo para nos buscar"]}]}}</script>
+<script>
+(function(){
+'use strict';
+var $=function(s){return document.querySelector(s);},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s));};
+var SONGS=JSON.parse($('#songData').textContent);
+var VOCAL=JSON.parse($('#vocalData').textContent);
+var AUDIO={maranata:'maranata-rafael-ramos'};
+SONGS.forEach(function(s){s.audio='assets/'+(AUDIO[s.id]||s.id)+'.mp3';});
+var DEFAULT_DUR=240;
+var NAIPE={Henne:'Soprano',Giovanna:'Soprano',Ester:'Contralto',Amanda:'Contralto',Everton:'Tenor',Jojo:'Tenor',Pedro:'Barítono'};
+var VOICES=[['','Todos (sem destaque)'],['Soprano','Soprano (naipe)'],['Contralto','Contralto (naipe)'],['Tenor','Tenor (naipe)'],['Barítono','Barítono (naipe)'],['Henne','Henne · Soprano'],['Giovanna','Giovanna · Soprano'],['Ester','Ester · Contralto'],['Amanda','Amanda · Contralto'],['Everton','Everton · Tenor'],['Jojo','Jojo · Tenor'],['Pedro','Pedro · Barítono']];
+function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+
+/* ============ TRANSPOSIÇÃO ============ */
+var SH=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'],FL=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
+var IDX={C:0,'B#':0,'C#':1,Db:1,D:2,'D#':3,Eb:3,E:4,Fb:4,'E#':5,F:5,'F#':6,Gb:6,G:7,'G#':8,Ab:8,A:9,'A#':10,Bb:10,B:11,Cb:11};
+function trNote(n,a,d){var k=n+(a||'');var i=IDX[k];if(i===undefined)return k;return (a==='b'?FL:SH)[((i+d)%12+12)%12];}
+function trChord(s,d){if(!d)return s;return s.replace(/([A-G])(#|b)?/g,function(m,n,a){return trNote(n,a,d);});}
+function trLine(s,d){if(!d)return s;return s.split(/(\s+)/).map(function(t){return /^\[|^\(?\d*X\)?$|^[()]$/i.test(t)?t:trChord(t,d);}).join('');}
+
+/* ============ ESTADO ============ */
+var cur=0,mode=lsGet('v12mode')||'chart',font=+(lsGet('v12font')||17),audio=$('#audio'),stage=false;
+var role=lsGet('v12role')==='vocal'?'vocal':'band';
+var voice=lsGet('v12voice')||'';
+if(['chart','all','chords','lyrics','guide','map'].indexOf(mode)<0)mode='chart';
+function sid(){return SONGS[cur].id;}
+function shift(){return +(lsGet('v12shift-'+sid())||0);}
+function instOn(){return lsGet('v12inst')!=='0';}
+
+/* ============ CIFRA: acorde preso à letra/sílaba ============ */
+function pairHTML(ly,an,d){
+  var pos={};an.forEach(function(a){pos[a[0]]=(pos[a[0]]?pos[a[0]]+' ':'')+a[1];});
+  var cuts=Object.keys(pos).map(Number).sort(function(a,b){return a-b;});
+  var ov={};cuts.forEach(function(c,k){var nx=k+1<cuts.length?cuts[k+1]:Infinity;ov[c]=(nx-c)>=trChord(pos[c],d).length+2;});
+  var re=/\S+\s*|\s+/g,m,html='';
+  while((m=re.exec(ly))){
+    var ws=m.index,we=ws+m[0].length;
+    var inner=[ws];cuts.forEach(function(c){if(c>ws&&c<we)inner.push(c);});
+    inner.sort(function(a,b){return a-b;});
+    var grp='';
+    for(var k=0;k<inner.length;k++){
+      var a=inner[k],e=k+1<inner.length?inner[k+1]:we,c=pos[a]?trChord(pos[a],d):'';
+      var txt=ly.slice(a,e);
+      if(c&&ov[a])grp+='<span class="sg ov"><span class="ch">'+esc(c)+'</span><span class="ly">'+(txt?esc(txt):'&nbsp;')+'</span></span>';
+      else grp+='<span class="sg"><span class="ch'+(c?' has':'')+'">'+(c?esc(c):'&nbsp;')+'</span><span class="ly">'+(txt?esc(txt):'&nbsp;')+'</span></span>';
+    }
+    html+='<span class="w">'+grp+'</span>';
+  }
+  return html;
+}
+function rails(b){return '<span class="rails" aria-hidden="true"><i class="rail bass'+(b.B?' on':'')+'"></i><i class="rail drum'+(b.D?' on':'')+'"></i></span>';}
+function card(t,txt){return '<div class="card"><h3>'+t+'</h3>'+esc(txt)+'</div>';}
+function renderBand(){
+  var s=SONGS[cur],d=shift(),h='';
+  if(mode==='guide')return card('GUIA DE DINÂMICA',s.guide);
+  if(mode==='map')return card('ORDEM DA MÚSICA',s.seq.split('›').map(function(x,i){return (i+1<10?'0':'')+(i+1)+' · '+x.trim();}).join('\n'));
+  if(mode==='all')h+=card('GUIA DE DINÂMICA',s.guide);
+  s.blocks.forEach(function(b){
+    if(b.ev)h+='<div class="ev">'+esc(b.ev)+'</div>';
+    if(b.t==='blank'){h+='<div class="blank"></div>';return;}
+    if(b.t==='lab'){h+='<div class="row lab">'+rails(b)+esc(b.s)+'</div>';return;}
+    var inner='';
+    if(mode==='lyrics'){
+      if(b.t==='pair')inner=esc(b.ly.replace(/\s+$/,''));else if(b.t==='ly')inner=esc(b.s);else return;
+      h+='<div class="row">'+rails(b)+'<span class="ly" style="white-space:pre-wrap">'+inner+'</span></div>';return;
+    }
+    if(mode==='chords'){
+      if(b.t==='pair')inner=b.an.map(function(a){return esc(trChord(a[1],d));}).join('   ');
+      else if(b.t==='cl')inner=esc(trLine(b.s,d));else return;
+      h+='<div class="row cl">'+rails(b)+inner+'</div>';return;
+    }
+    if(b.t==='pair')h+='<div class="row">'+rails(b)+pairHTML(b.ly,b.an,d)+'</div>';
+    else if(b.t==='cl')h+='<div class="row cl">'+rails(b)+esc(trLine(b.s,d))+'</div>';
+    else h+='<div class="row">'+rails(b)+'<span class="ly" style="white-space:pre-wrap">'+esc(b.s)+'</span></div>';
+  });
+  return h;
+}
+
+/* ============ VOCAL ============ */
+function partMatches(p){
+  if(!voice)return false;
+  var w=p.w;
+  if(w==='Todos'||w==='Coral')return true;
+  if(w===voice)return true;
+  if(NAIPE[voice]&&w===NAIPE[voice])return true;
+  return false;
+}
+function renderVocal(){
+  var s=SONGS[cur],v=VOCAL[s.id],h='';
+  $('#vlead').textContent=v?('Solista: '+v.lead):'';
+  if(!v){
+    h+='<div class="vnote">Mapa vocal não enviado para esta música. Letra completa abaixo.</div><div class="vlines">';
+    var lines=[];
+    s.blocks.forEach(function(b){if(b.t==='pair')lines.push(b.ly.replace(/\s+$/,''));else if(b.t==='ly')lines.push(b.s);else if(b.t==='blank')lines.push('');});
+    return h+esc(lines.join('\n').replace(/\n{3,}/g,'\n\n'))+'</div>';
+  }
+  v.sec.forEach(function(sec){
+    var mine=sec.p.some(partMatches);
+    h+='<section class="vsec'+(mine?' mine':'')+'">';
+    if(sec.alert)h+='<div class="valert">⚠ '+esc(sec.alert)+'</div>';
+    h+='<div class="chips">';
+    sec.p.forEach(function(p){
+      var me=partMatches(p);
+      h+='<span class="chip'+(me?' me':'')+'">'+(me&&p.w!=='Todos'&&p.w!=='Coral'?'Sua entrada · ':'')+esc(p.w)+(p.r?' · <i>'+esc(p.r)+'</i>':'')+'</span>';
+    });
+    h+='</div><div class="vlines">'+esc(sec.l.join('\n'))+'</div></section>';
+  });
+  return h;
+}
+function render(){
+  document.body.classList.toggle('vocal',role==='vocal');
+  document.body.classList.toggle('noInst',!instOn());
+  document.body.classList.toggle('hasVoice',role==='vocal'&&!!voice);
+  $('#roleBand').className=role==='band'?'onB':'';
+  $('#roleVocal').className=role==='vocal'?'onV':'';
+  $('#legend').style.display=instOn()?'':'none';
+  var el=$('#sheetMusic');
+  el.innerHTML=role==='vocal'?renderVocal():renderBand();
+  el.style.fontSize=font+'px';
+  $$('.mode').forEach(function(x){x.classList.toggle('on',x.dataset.mode===mode);});
+  updateKey();
+}
+function keyText(){var k=SONGS[cur].key;if(k==='—')return '—';return trLine(k,shift());}
+function updateKey(){
+  var d=shift(),s=SONGS[cur],kt=keyText();
+  $('#keyBox').textContent=kt;$('#toneNow').textContent=kt;
+  $('#keyBox').classList.toggle('alt',d!==0);
+  $('#toneInfo').textContent='Original: '+s.key+' · '+(d===0?'tom original':(d>0?'+':'')+d+' semitom'+(Math.abs(d)===1?'':'s'));
+  var b=$('#altBanner');
+  if(d!==0){b.textContent='⚠ Tom alterado: '+kt+' (original '+s.key+')';b.classList.add('show');}
+  else b.classList.remove('show');
+}
+function renderList(){
+  $('#songList').innerHTML=SONGS.map(function(s,i){return '<button type="button" class="btn songBtn'+(i===cur?' cur':'')+'" data-i="'+i+'">'+esc(s.order)+'. '+esc(s.title)+' · '+esc(s.key)+'</button>';}).join('');
+  $$('.songBtn').forEach(function(b){b.addEventListener('click',function(){load(+b.dataset.i);closeSheet();});});
+}
+function fillVoices(){
+  var opts=VOICES.map(function(v){return '<option value="'+esc(v[0])+'">'+esc(v[1])+'</option>';}).join('');
+  $('#voiceSel').innerHTML=opts;$('#voiceSel2').innerHTML=opts;
+  $('#voiceSel').value=voice;$('#voiceSel2').value=voice;
+}
+function setVoice(v){voice=v;lsSet('v12voice',v);$('#voiceSel').value=v;$('#voiceSel2').value=v;render();}
+$('#voiceSel').addEventListener('change',function(){setVoice(this.value);});
+$('#voiceSel2').addEventListener('change',function(){setVoice(this.value);});
+function setRole(r){role=r;lsSet('v12role',r);render();}
+$('#roleBand').addEventListener('click',function(){setRole('band');});
+$('#roleVocal').addEventListener('click',function(){setRole('vocal');});
+function openSheet(){if(stage)return;$('#shade').classList.add('open');}
+function closeSheet(){$('#shade').classList.remove('open');}
+$('#menuBtn').addEventListener('click',openSheet);
+$('#closeBtn').addEventListener('click',closeSheet);
+$('#shade').addEventListener('click',function(e){if(e.target===$('#shade'))closeSheet();});
+$$('.mode').forEach(function(b){b.addEventListener('click',function(){mode=b.dataset.mode;lsSet('v12mode',mode);render();closeSheet();});});
+$('#showInst').checked=instOn();
+$('#showInst').addEventListener('change',function(){lsSet('v12inst',this.checked?'1':'0');render();});
+function setShift(v){if(SONGS[cur].key==='—')return;v=Math.max(-11,Math.min(11,v));lsSet('v12shift-'+sid(),v);render();}
+$('#toneUp').addEventListener('click',function(){setShift(shift()+1);});
+$('#toneDown').addEventListener('click',function(){setShift(shift()-1);});
+$('#toneReset').addEventListener('click',function(){setShift(0);});
+$('#fontUp').addEventListener('click',function(){font=Math.min(30,font+1);lsSet('v12font',font);render();});
+$('#fontDown').addEventListener('click',function(){font=Math.max(11,font-1);lsSet('v12font',font);render();});
+
+var toastT=null;
+function toast(msg,ms){var t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('show');},ms||1400);}
+
+/* ============ ÁUDIO ============ */
+function fmt(n){return isFinite(n)&&n>=0?Math.floor(n/60)+':'+('0'+Math.floor(n%60)).slice(-2):'0:00';}
+function bpmV(){return Math.max(30,Math.min(240,+$('#bpm').value||60));}
+var actx=null;
+function tick(acc){
+  try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();
+  var o=actx.createOscillator(),g=actx.createGain();o.frequency.value=acc?1200:820;g.gain.setValueAtTime(.15,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+.07);o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+.08);}catch(e){}
+}
+function audioDurOk(){return isFinite(audio.duration)&&audio.duration>0;}
+function dur(){if(audioDurOk())return audio.duration;var s=+lsGet('v12dur-'+sid());return s>0?s:DEFAULT_DUR;}
+function updDurInfo(){
+  var t='Duração de referência da rolagem: '+fmt(dur());
+  if(audioDurOk())t+=' (do MP3)';else if(+lsGet('v12dur-'+sid())>0)t+=' (gravada do MP3)';else t+=' (estimada, MP3 ainda não carregado)';
+  $('#durInfo').textContent=t;
+}
+
+/* ============ VELOCIDADE (por música) ============
+   10% a 800%. Passos de 10 até 100%, de 25 até 300% e de 50 acima. */
+var SPMIN=10,SPMAX=800;
+function speed(){var v=+lsGet('v13speed-'+sid());return v>=SPMIN&&v<=SPMAX?v:100;}
+function setSpeed(v){v=Math.round(+v||100);v=Math.max(SPMIN,Math.min(SPMAX,v));lsSet('v13speed-'+sid(),v);$('#spIn').value=v;}
+function stepUp(v){return v<100?v+10:(v<300?v+25:v+50);}
+function stepDown(v){return v<=100?v-10:(v<=300?v-25:v-50);}
+$('#spDown').addEventListener('click',function(){setSpeed(stepDown(speed()));});
+$('#spUp').addEventListener('click',function(){setSpeed(stepUp(speed()));});
+$('#spIn').addEventListener('change',function(){setSpeed(this.value);});
+$('#spIn').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();this.blur();}});
+$('#spIn').addEventListener('blur',function(){setSpeed(this.value);});
+
+/* ============ ROLAGEM AUTOMÁTICA ============
+   Começa na hora, sem contagem.
+   ▶ rodapé = toca a música e rola junto.  ▶ topo = só rola.
+   A velocidade é sempre aplicada sobre a própria rolagem:
+   px por segundo = (altura rolável ÷ duração) × velocidade.   */
+var R={state:'idle',pos:0,hold:0,raf:null,lastFrame:0};
+function maxY(){return Math.max(0,document.documentElement.scrollHeight-window.innerHeight);}
+function updUI(){
+  var run=R.state==='running';
+  $('#play').textContent=audio.paused?'▶':'❚❚';
+  $('#rollBtn').textContent=run?'❚❚':'▶';
+  $('#rollBtn').classList.toggle('on',run);
+  document.body.classList.toggle('rolling',run);
+  $('#rollLbl').textContent=run?'Rolando':(R.state==='paused'?'Pausado':'Rolagem');
+}
+function updTime(){$('#time').textContent=fmt(audio.currentTime)+' / '+fmt(dur());}
+function frame(ts){
+  if(R.state!=='running'){R.raf=null;return;}
+  var dt=R.lastFrame?Math.min(0.1,(ts-R.lastFrame)/1000):0;R.lastFrame=ts;
+  var my=maxY();
+  if(Date.now()<R.hold||Math.abs(window.scrollY-R.pos)>8){R.pos=window.scrollY;}
+  else{
+    R.pos=Math.max(0,Math.min(my,R.pos+dt*(my/dur())*(speed()/100)));
+    window.scrollTo(0,R.pos);
+  }
+  if(my>0&&R.pos>=my-1){stopRoll();return;}
+  R.raf=requestAnimationFrame(frame);
+}
+function startRoll(){
+  R.state='running';R.pos=window.scrollY;R.lastFrame=0;R.hold=0;
+  updUI();if(!R.raf)R.raf=requestAnimationFrame(frame);
+}
+function pauseRoll(){R.state='paused';updUI();}
+function stopRoll(){R.state='idle';updUI();}
+function toTopIfEnd(){if(maxY()>0&&window.scrollY>=maxY()-2)window.scrollTo(0,0);}
+async function onMusic(){
+  if(!audio.paused){audio.pause();return;}
+  if(audio.ended)audio.currentTime=0;
+  if(audio.currentTime<0.3)toTopIfEnd();
+  try{await audio.play();}
+  catch(e){toast('MP3 não encontrado ('+SONGS[cur].audio+'). Use o ▶ verde do topo para rolar sem música.',3200);updUI();return;}
+  startRoll();
+}
+function onRoll(){
+  if(R.state==='running'){pauseRoll();return;}
+  if(R.state==='idle')toTopIfEnd();
+  startRoll();
+}
+$('#play').addEventListener('click',function(){onMusic();showControls();});
+$('#rollBtn').addEventListener('click',onRoll);
+audio.addEventListener('pause',function(){if(R.state==='running'&&!audio.ended)pauseRoll();updUI();});
+audio.addEventListener('play',updUI);
+audio.addEventListener('ended',function(){updUI();});
+audio.addEventListener('timeupdate',function(){if(audioDurOk())$('#seek').value=audio.currentTime/audio.duration*1000;updTime();});
+audio.addEventListener('loadedmetadata',function(){if(audioDurOk())lsSet('v12dur-'+sid(),Math.round(audio.duration));updDurInfo();updTime();});
+audio.addEventListener('error',function(){updDurInfo();});
+$('#seek').addEventListener('input',function(){if(audioDurOk())audio.currentTime=this.value/1000*audio.duration;});
+$('#back').addEventListener('click',function(){audio.currentTime=Math.max(0,audio.currentTime-10);});
+$('#fwd').addEventListener('click',function(){audio.currentTime=Math.min(audio.duration||1e9,audio.currentTime+10);});
+function userHold(){if(R.state==='running')R.hold=Date.now()+3000;}
+window.addEventListener('wheel',userHold,{passive:true});
+window.addEventListener('touchmove',function(e){if(e.target.closest&&e.target.closest('.stick,.bottom,.sheet,.modal'))return;userHold();},{passive:true});
+
+/* ============ MODO PALCO ============ */
+var wakeLock=null,hideT=null,wasFs=false;
+function fsEl(){return document.fullscreenElement||document.webkitFullscreenElement||null;}
+async function lockScreen(){try{if('wakeLock' in navigator){wakeLock=await navigator.wakeLock.request('screen');}}catch(e){}}
+function unlockScreen(){try{if(wakeLock){wakeLock.release();}}catch(e){}wakeLock=null;}
+function showControls(){
+  var bar=$('#bottomBar');bar.classList.remove('hide');clearTimeout(hideT);
+  if(stage)hideT=setTimeout(function(){bar.classList.add('hide');},3000);
+}
+function enterStage(){
+  closeSheet();stage=true;document.body.classList.add('stage');
+  var el=document.documentElement,req=el.requestFullscreen||el.webkitRequestFullscreen;
+  try{if(req){var p=req.call(el);if(p&&p.catch)p.catch(function(){});}}catch(e){}
+  lockScreen();showControls();
+  toast('Modo palco · toque na tela para ver os controles · segure ‹ › por 1 s para trocar de música',3000);
+}
+function exitStage(){
+  stage=false;document.body.classList.remove('stage');clearTimeout(hideT);
+  $('#bottomBar').classList.remove('hide');
+  unlockScreen();
+  try{if(fsEl()){var ex=document.exitFullscreen||document.webkitExitFullscreen;if(ex){var p=ex.call(document);if(p&&p.catch)p.catch(function(){});}}}catch(e){}
+  wasFs=false;
+}
+function onFsChange(){if(fsEl()){wasFs=true;}else if(stage&&wasFs){exitStage();}}
+document.addEventListener('fullscreenchange',onFsChange);
+document.addEventListener('webkitfullscreenchange',onFsChange);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&stage)lockScreen();});
+$('#stageBtn').addEventListener('click',enterStage);
+$('#stageBtn2').addEventListener('click',enterStage);
+$('#exitStage').addEventListener('click',exitStage);
+$('#mainArea').addEventListener('click',function(){if(stage)showControls();});
+$('#bottomBar').addEventListener('pointerdown',function(){if(stage)showControls();});
+
+/* ============ TROCA DE MÚSICA ============ */
+function load(i){
+  R.state='idle';
+  cur=(i+SONGS.length)%SONGS.length;var s=SONGS[cur];
+  audio.pause();audio.src=s.audio;
+  $('#title').textContent=s.title;$('#mini').textContent=s.title;
+  $('#pos').textContent=(cur+1)+' / '+SONGS.length+(s.artist&&s.artist!=='—'?' · '+s.artist:'');
+  $('#bpm').value=lsGet('v12bpm-'+s.id)||s.bpm;
+  $('#seek').value=0;$('#spIn').value=speed();
+  render();renderList();updUI();updDurInfo();updTime();
+  window.scrollTo(0,0);
+  if(stage)showControls();
+}
+function bindNav(btn,dir){
+  var t=null;
+  btn.addEventListener('click',function(){if(!stage)load(cur+dir);});
+  btn.addEventListener('contextmenu',function(e){e.preventDefault();});
+  btn.addEventListener('pointerdown',function(){
+    if(!stage)return;
+    btn.classList.add('holding');
+    t=setTimeout(function(){btn.classList.remove('holding');load(cur+dir);toast(SONGS[cur].title+' · '+keyText(),1500);},900);
+  });
+  ['pointerup','pointerleave','pointercancel'].forEach(function(ev){btn.addEventListener(ev,function(){clearTimeout(t);btn.classList.remove('holding');});});
+}
+bindNav($('#prev'),-1);
+bindNav($('#next'),1);
+
+/* ============ BPM / METRÔNOMO ============ */
+var metroT=null,beat=0,taps=[];
+function saveBpm(v){$('#bpm').value=Math.max(30,Math.min(240,v));lsSet('v12bpm-'+sid(),$('#bpm').value);if(metroT){stopMetro();startMetro();}}
+$('#bpmUp').addEventListener('click',function(){saveBpm(bpmV()+1);});
+$('#bpmDown').addEventListener('click',function(){saveBpm(bpmV()-1);});
+$('#bpm').addEventListener('change',function(){saveBpm(bpmV());});
+$('#tap').addEventListener('click',function(){var n=performance.now();taps=taps.filter(function(t){return n-t<3000;});taps.push(n);if(taps.length>1)saveBpm(Math.round(60000/((taps[taps.length-1]-taps[0])/(taps.length-1))));});
+function showBeat(){$$('.beats i').forEach(function(x,i){x.classList.toggle('on',i===beat);});}
+function startMetro(){beat=0;tick(true);showBeat();metroT=setInterval(function(){beat=(beat+1)%4;tick(beat===0);showBeat();},60000/bpmV());$('#metro').textContent='■ Parar';}
+function stopMetro(){clearInterval(metroT);metroT=null;$('#metro').textContent='♩ Metrônomo';$$('.beats i').forEach(function(x){x.classList.remove('on');});}
+$('#metro').addEventListener('click',function(){if(metroT)stopMetro();else startMetro();});
+
+/* ============ TECLADO / PEDAL BLUETOOTH ============ */
+var lastKey=0;
+function modalOpen(){return !!document.querySelector('.modal.open');}
+document.addEventListener('keydown',function(e){
+  var tag=e.target&&e.target.tagName;
+  if(tag==='INPUT'||tag==='SELECT'||tag==='TEXTAREA')return;
+  if(modalOpen())return;
+  if(e.key==='Escape'&&stage&&!fsEl()){exitStage();return;}
+  var k=e.key,n=Date.now();
+  if(e.code==='Space'){e.preventDefault();if(n-lastKey<350)return;lastKey=n;onMusic();return;}
+  if(k==='PageDown'||k==='PageUp'||k==='ArrowRight'||k==='ArrowLeft'){e.preventDefault();if(n-lastKey<350)return;lastKey=n;onRoll();}
+});
+
+/* ============ POPUPS ============ */
+var deferredInstall=null;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredInstall=e;});
+window.addEventListener('appinstalled',function(){lsSet('v10install','hide');closeModal('insModal');});
+function isInstalled(){try{return window.matchMedia('(display-mode: standalone)').matches||window.matchMedia('(display-mode: fullscreen)').matches||window.navigator.standalone===true;}catch(e){return false;}}
+function isIOS(){var u=navigator.userAgent||'';return /iPad|iPhone|iPod/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);}
+function isAndroid(){return /Android/i.test(navigator.userAgent||'');}
+function openModal(id){$('#'+id).classList.add('open');}
+function closeModal(id){$('#'+id).classList.remove('open');}
+function howText(){
+  if(isIOS())return '<b>iPhone / iPad (Safari):</b><br>1. Toque em <b>Compartilhar</b> (quadrado com seta para cima).<br>2. Role e toque em <b>Adicionar à Tela de Início</b>.<br>3. Toque em <b>Adicionar</b>.<br><br>Se estiver em outro navegador, abra o link no <b>Safari</b> primeiro.';
+  if(isAndroid())return '<b>Android (Chrome):</b><br>1. Toque no menu <b>⋮</b> no canto de cima.<br>2. Toque em <b>Adicionar à tela inicial</b> ou <b>Instalar app</b>.<br>3. Confirme em <b>Adicionar</b>.';
+  return '<b>Computador (Chrome ou Edge):</b><br>Clique no ícone de instalar na barra de endereço, ou no menu <b>⋮</b> → <b>Instalar</b>.';
+}
+function resetInstallModal(){$('#insHow').classList.remove('show');$('#insHow').innerHTML='';$('#insActs').style.display='grid';$('#insDoneActs').style.display='none';}
+function maybeShowInstall(force){
+  if(isInstalled()){if(force)toast('O app já está na tela inicial',2000);return;}
+  if(!force&&lsGet('v10install')==='hide')return;
+  resetInstallModal();openModal('insModal');
+}
+function showTutorial(){openModal('tutModal');}
+function afterTutorial(){closeModal('tutModal');setTimeout(function(){maybeShowInstall(false);},250);}
+$('#tutClose').addEventListener('click',afterTutorial);
+$('#tutNever').addEventListener('click',function(){lsSet('v12tutorial','hide');afterTutorial();});
+$('#insClose').addEventListener('click',function(){closeModal('insModal');});
+$('#insNever').addEventListener('click',function(){lsSet('v10install','hide');closeModal('insModal');});
+$('#insOk').addEventListener('click',function(){closeModal('insModal');});
+$('#insAdd').addEventListener('click',async function(){
+  lsSet('v10install','hide');
+  if(deferredInstall){
+    try{deferredInstall.prompt();await deferredInstall.userChoice;}catch(e){}
+    deferredInstall=null;closeModal('insModal');return;
+  }
+  $('#insHow').innerHTML=howText();$('#insHow').classList.add('show');
+  $('#insActs').style.display='none';$('#insDoneActs').style.display='grid';
+});
+$('#helpBtn').addEventListener('click',function(){closeSheet();showTutorial();});
+$('#installBtn').addEventListener('click',function(){closeSheet();maybeShowInstall(true);});
+
+fillVoices();
+load(0);
+setTimeout(function(){
+  if(lsGet('v12tutorial')!=='hide')showTutorial();
+  else maybeShowInstall(false);
+},400);
+})();
+</script>
+</body>
+</html>
