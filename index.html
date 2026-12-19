@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Cantata 2026">
-<title>Cantata 2026 · V14</title>
+<title>Cantata 2026 · V15</title>
 <script>
 (function(){var c=null;try{c=localStorage.getItem('v14theme')}catch(e){}
 if(c!=='dark'&&c!=='light'){c=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'}
@@ -24,6 +24,7 @@ body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple
 button,input,select{font:inherit}
 .btn{position:relative;overflow:hidden;min-width:44px;min-height:44px;border:1px solid var(--btnb);background:var(--btn);color:var(--btntx);border-radius:12px;font-weight:800;padding:8px 11px;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .btn.on,.btn.primary{background:var(--acc);border-color:var(--acc);color:var(--acctx)}
+.btn.dim{opacity:.55}
 .btn::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--acc)}
 .btn.holding::after{width:100%;transition:width .9s linear}
 .stick{position:sticky;top:0;z-index:20;background:var(--bar);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
@@ -31,8 +32,6 @@ button,input,select{font:inherit}
 .head{text-align:center;min-width:0}
 .head b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:16px}
 .head small{color:var(--mut);font-size:12px}
-.rollDot{display:none;color:var(--green);margin-right:6px}
-body.rolling .rollDot{display:inline}
 .key{background:var(--acc);color:var(--acctx);border-radius:11px;font-weight:950;padding:9px 10px;text-align:center;min-width:46px;white-space:nowrap}
 .key.alt{box-shadow:0 0 0 2px var(--txt) inset}
 #exitStage,#themeTop{display:none}
@@ -47,7 +46,7 @@ body.rolling .rollDot{display:inline}
 .rollBtn{min-width:46px;min-height:42px;padding:4px 10px;font-size:16px}
 .rollBtn.on{background:var(--green);border-color:var(--green);color:#062018}
 .speed .lbl{color:var(--mut);font-size:13px;font-weight:800;white-space:nowrap}
-body.rolling .speed .lbl{color:var(--green)}
+body.auto .speed .lbl{color:var(--green)}
 .spctl{display:flex;align-items:center;gap:6px}
 .spbtn{min-width:42px;min-height:42px;padding:4px 8px;font-size:18px}
 .spwrap{display:flex;align-items:center;gap:2px;font-weight:900}
@@ -60,8 +59,6 @@ body.rolling .speed .lbl{color:var(--green)}
 .lg{display:flex;gap:5px;align-items:center;font-weight:800}
 .sw{width:22px;height:4px;border-radius:4px;display:inline-block}
 .sw.bass{background:var(--bass)}.sw.drum{background:var(--drum)}
-.rotNote{display:none;margin:0 4px 8px;font-size:13px;font-weight:800;color:var(--warntx);background:var(--warnbg);border:1px solid var(--warnb);border-radius:10px;padding:6px 10px}
-.rotNote.show{display:block}
 .paper{background:var(--bg);padding:10px 6px;min-height:60vh;position:relative}
 #pager{position:relative}
 #sheetMusic{font-family:var(--mono);font-size:16px;line-height:1.2}
@@ -73,14 +70,15 @@ body.rolling .speed .lbl{color:var(--green)}
 body.noInst .rails{display:none}
 body.noInst .row{padding-left:0}
 .w{display:inline-flex;white-space:nowrap;vertical-align:bottom}
-.sg{display:inline-flex;flex-direction:column}
+.sg{display:inline-flex;flex-direction:column;justify-content:flex-end}
+.ch:empty{display:none}
 .ch{white-space:pre;color:var(--ch);font-weight:800;min-height:1.2em;line-height:1.2}
 .ch.has{padding-right:.6ch}
 .ly{white-space:pre;line-height:1.3;color:var(--txt)}
 .cl{white-space:pre-wrap;color:var(--ch);font-weight:800}
 .lab{color:var(--lab);font-weight:800}
 .blank{height:.7em;break-after:avoid}
-.ev{display:inline-block;font-family:system-ui,sans-serif;font-size:11px;font-weight:900;letter-spacing:.04em;border:1px solid var(--btnb);color:var(--txt);background:var(--card);border-radius:7px;padding:2px 7px;margin:2px 0 6px 20px;break-after:avoid}
+.ev{display:inline-block;font-family:system-ui,sans-serif;font-size:11px;font-weight:900;letter-spacing:.04em;border:1px solid var(--btnb);color:var(--txt);background:var(--card);border-radius:7px;padding:2px 7px;margin:2px 0 6px 20px;break-after:avoid;break-inside:avoid}
 body.noInst .ev{display:none}
 .card{white-space:pre-wrap;line-height:1.55;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:0 0 14px;font-family:system-ui,sans-serif;font-size:.9em;break-inside:avoid}
 .card h3{margin:0 0 6px;font-size:.85em;color:var(--green);letter-spacing:.04em}
@@ -103,13 +101,16 @@ body.hasVoice .vsec:not(.mine) .vlines{opacity:.5}
 body.vocal .bandOnly{display:none!important}
 body:not(.vocal) .vocalOnly{display:none!important}
 body.vocal #play.primary{background:var(--lil);border-color:var(--lil);color:var(--liltx)}
-/* duas colunas */
-body.cols2 #pager{overflow:hidden}
-body.cols2 #sheetMusic{column-count:2;column-gap:28px;column-fill:auto;column-rule:1px solid var(--line);transition:transform .35s ease;will-change:transform}
-body.cols2 .paper{min-height:0;padding-bottom:4px}
-.pageBar{display:none;align-items:center;justify-content:center;gap:10px;margin-top:6px;font-size:12px;color:var(--mut);font-weight:800}
-body.cols2 .pageBar{display:flex}
-.pageBar .btn{min-height:34px;min-width:40px;padding:2px 8px}
+/* ===== MODO PÁGINAS (padrão): 1 ou 2 colunas, sem rolagem ===== */
+body.pg{overflow:hidden;height:100vh;height:100dvh}
+body.pg .main{padding-bottom:0}
+body.pg .paper{min-height:0;padding-bottom:4px}
+body.pg #pager{overflow:hidden;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+body.pg #sheetMusic{column-fill:auto;transition:transform .3s ease;will-change:transform}
+body.pg.cols2 #sheetMusic{column-rule:1px solid var(--line)}
+.pageBar{display:none;align-items:center;justify-content:center;gap:12px;margin-top:6px;font-size:12px;color:var(--mut);font-weight:800}
+body.pg .pageBar{display:flex}
+.pageBar .btn{min-height:34px;min-width:44px;padding:2px 8px}
 .bottom{position:fixed;z-index:25;left:50%;transform:translateX(-50%);bottom:calc(5px + var(--safe));width:min(1080px,calc(100% - 12px));height:62px;background:var(--bar);border:1px solid var(--btnb);border-radius:16px;display:grid;grid-template-columns:48px 48px 1fr 48px;gap:6px;align-items:center;padding:6px;box-shadow:0 8px 30px var(--shadow);transition:opacity .35s}
 .hide{opacity:0!important;pointer-events:none!important}
 .mini{text-align:center;min-width:0}
@@ -159,12 +160,30 @@ body.stage .key{padding:5px 9px}
 body.stage .seg{display:none}
 body.stage .speed{min-height:44px;margin-bottom:5px}
 body.stage .main{max-width:none;padding:4px 6px calc(70px + var(--safe))}
+body.stage.pg .main{padding-bottom:0}
 body.stage .paper{padding:6px 4px;min-height:80vh}
-body.stage.cols2 .paper{min-height:0}
+body.stage.pg .paper{min-height:0}
 body.stage .bottom{width:auto;grid-template-columns:52px 52px 52px;height:58px;gap:10px;padding:5px 8px}
 body.stage .mini{display:none}
 body.vocal.stage .bottom .btn.primary{background:var(--lil)}
 @media(max-width:480px){.main{padding-left:5px;padding-right:5px}.paper{padding:8px 2px}.head b{font-size:15px}.speed .lbl{font-size:12px}.speed,.seg{width:calc(100% - 10px)}.seg button{letter-spacing:.02em}}
+@media(max-height:520px){
+.top{padding:2px 8px;grid-template-columns:42px 1fr auto auto auto}
+.top .btn{min-height:38px}
+.head b{font-size:14px}.head small{display:none}
+.seg{display:none}
+#themeTop{display:inline-flex;min-height:38px}
+.speed{min-height:40px;margin-bottom:3px;padding:2px 6px}
+.speed .btn,.spin{min-height:34px}
+.legend{display:none}
+.bottom{height:50px;padding:4px 6px}
+.bottom .btn{min-height:38px}
+.mini b{font-size:11px}
+.pageBar{margin-top:2px;gap:10px}
+.pageBar .btn{min-height:28px}
+.paper{padding-top:4px}
+.main{padding-top:4px}
+}
 @media(max-width:360px){.speed .lbl{display:none}.themeBtn .tn{display:none}}
 :focus-visible{outline:3px solid #7dd3fc;outline-offset:2px}
 </style>
@@ -174,7 +193,7 @@ body.vocal.stage .bottom .btn.primary{background:var(--lil)}
 <div class="stick" id="stickTop">
   <header class="top">
     <button id="menuBtn" class="btn" type="button" aria-label="Menu">☰</button>
-    <div class="head"><b><span id="rollDot" class="rollDot">↧</span><span id="title">Carregando...</span></b><small id="pos"></small></div>
+    <div class="head"><b><span id="title">Carregando...</span></b><small id="pos"></small></div>
     <button id="themeTop" class="btn themeBtn" type="button" aria-label="Trocar tema"></button>
     <button id="stageBtn" class="btn" type="button" aria-label="Modo palco" title="Modo palco"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
     <div id="keyBox" class="key">—</div>
@@ -185,14 +204,14 @@ body.vocal.stage .bottom .btn.primary{background:var(--lil)}
     <button id="roleVocal" type="button" role="tab">VOCAL</button>
     <button id="themeBtn" class="themeBtn" type="button" aria-label="Trocar tema"></button>
   </div>
-  <section class="speed" id="speedBar" aria-label="Rolagem automática">
+  <section class="speed" id="speedBar" aria-label="Virada automática">
     <div class="rollGrp">
-      <button id="rollBtn" class="btn rollBtn" type="button" aria-label="Rolar ou pausar a página">▶</button>
-      <span id="rollLbl" class="lbl">Rolagem</span>
+      <button id="rollBtn" class="btn rollBtn" type="button" aria-label="Ligar ou pausar a virada automática">▶</button>
+      <span id="rollLbl" class="lbl">Virar página</span>
     </div>
     <div class="spctl">
       <button id="spDown" class="btn spbtn" type="button" aria-label="Diminuir velocidade">−</button>
-      <label class="spwrap"><input id="spIn" class="spin" type="number" inputmode="numeric" min="10" max="800" step="10" aria-label="Velocidade da rolagem em porcentagem">%</label>
+      <label class="spwrap"><input id="spIn" class="spin" type="number" inputmode="numeric" min="10" max="800" step="10" aria-label="Velocidade em porcentagem">%</label>
       <button id="spUp" class="btn spbtn" type="button" aria-label="Aumentar velocidade">+</button>
     </div>
   </section>
@@ -200,10 +219,9 @@ body.vocal.stage .bottom .btn.primary{background:var(--lil)}
 </div>
 <main class="main" id="mainArea">
   <div id="legend" class="legend bandOnly"><span class="lg"><i class="sw bass"></i>BAIXO</span><span class="lg"><i class="sw drum"></i>BATERIA</span><span>faixa acesa = toca</span></div>
-  <div id="rotNote" class="rotNote">↻ Gire o celular para ler em 2 colunas. Na vertical, a leitura fica em 1 coluna.</div>
   <div class="vhead vocalOnly"><label class="small" for="voiceSel">Minha voz:</label><select id="voiceSel" class="vsel"></select><span id="vlead" class="vlead"></span></div>
   <article class="paper" id="paper"><div id="pager"><div id="sheetMusic"></div></div>
-    <div class="pageBar"><button id="pgPrev" class="btn" type="button" aria-label="Página anterior">‹</button><span id="pageInfo">Página 1/1</span><button id="pgNext" class="btn" type="button" aria-label="Próxima página">›</button></div>
+    <div class="pageBar" id="pageBar"><button id="pgPrev" class="btn" type="button" aria-label="Página anterior">‹</button><span id="pageInfo">Página 1/1</span><button id="pgNext" class="btn" type="button" aria-label="Próxima página">›</button></div>
   </article>
 </main>
 <nav class="bottom" id="bottomBar">
@@ -217,13 +235,16 @@ body.vocal.stage .bottom .btn.primary{background:var(--lil)}
     <div class="frow" style="justify-content:space-between"><b>Ajustes</b><button id="closeBtn" class="btn" type="button" aria-label="Fechar">✕</button></div>
     <button id="stageBtn2" class="btn primary" type="button" style="width:100%;margin-top:12px">Entrar no modo palco</button>
     <div class="grid" style="margin-top:8px"><button id="helpBtn" class="btn" type="button">❓ Como usar</button><button id="installBtn" class="btn" type="button">📲 Tela inicial</button></div>
+    <h3>Banda ou Vocal</h3>
+    <div class="grid"><button class="btn roleb" data-role="band" type="button">🎸 Banda</button><button class="btn roleb" data-role="vocal" type="button">🎤 Vocal</button></div>
     <h3>Tema</h3>
     <div class="grid3"><button class="btn thm" data-th="light" type="button">☀️ Claro</button><button class="btn thm" data-th="dark" type="button">🌙 Escuro</button><button class="btn thm" data-th="auto" type="button">📱 Celular</button></div>
     <div id="thInfo" class="small" style="margin-top:6px"></div>
     <h3>Leitura</h3>
-    <div class="grid"><button class="btn colb" data-c="1" type="button">▯ 1 coluna</button><button class="btn colb" data-c="2" type="button">▯▯ 2 colunas</button></div>
-    <div class="small" style="margin-top:6px">Em 2 colunas, a página vira sozinha no tempo da música. Também vira com o pedal, com as setas ‹ › abaixo da cifra ou tocando nas laterais da cifra.</div>
-    <div class="frow" style="margin-top:8px"><button id="fontDown" class="btn" type="button">A−</button><button id="fontUp" class="btn" type="button">A+</button></div>
+    <div class="grid"><button class="btn rdb" data-r="page" type="button">📖 Virar página</button><button class="btn rdb" data-r="scroll" type="button">↧ Rolagem contínua</button></div>
+    <div class="grid" style="margin-top:8px"><button class="btn colb" data-c="1" type="button">▯ 1 coluna</button><button class="btn colb" data-c="2" type="button">▯▯ 2 colunas</button></div>
+    <div id="rdInfo" class="small" style="margin-top:6px"></div>
+    <div class="frow" style="margin-top:8px"><button id="fontDown" class="btn" type="button">A−</button><button id="fontUp" class="btn" type="button">A+</button><span class="small">tamanho da letra</span></div>
     <div class="bandOnly">
       <h3>O que mostrar</h3>
       <div class="grid">
@@ -252,7 +273,7 @@ body.vocal.stage .bottom .btn.primary{background:var(--lil)}
     <div class="frow" style="margin-top:8px"><span class="small">BPM</span><button id="bpmDown" class="btn" type="button">−</button><input id="bpm" class="bpm" type="number" min="30" max="240" inputmode="numeric" aria-label="BPM"><button id="bpmUp" class="btn" type="button">+</button><button id="tap" class="btn" type="button">TAP</button></div>
     <div class="frow" style="margin-top:8px"><button id="metro" class="btn" type="button">♩ Metrônomo</button><div class="beats"><i></i><i></i><i></i><i></i></div></div>
     <div id="durInfo" class="small" style="margin-top:8px"></div>
-    <p class="small" style="margin-top:14px">Pedal Bluetooth: em 1 coluna, liga e pausa a rolagem; em 2 colunas, vira a página. Barra de espaço: toca e pausa a música.</p>
+    <p class="small" style="margin-top:14px">Pedal Bluetooth e setas do teclado: viram a página (ou ligam e pausam a rolagem, no modo Rolagem contínua). Barra de espaço: toca e pausa a música.</p>
   </section>
 </div>
 <div id="tutModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="tutTitle">
@@ -262,14 +283,15 @@ body.vocal.stage .bottom .btn.primary{background:var(--lil)}
     <ul class="steps">
       <li><div class="ic">B|V</div><div><b>Banda ou Vocal</b><span>No topo, escolha BANDA (cifra e letra) ou VOCAL (mapa vocal). A escolha fica salva.</span></div></li>
       <li><div class="ic">☀️🌙</div><div><b>Tema claro ou escuro</b><span>Na primeira vez, o app segue o tema do celular. Toque no botão de tema, ao lado de VOCAL, para trocar. A escolha fica salva.</span></div></li>
-      <li><div class="ic">▶</div><div><b>Tocar a música (rodapé)</b><span>Começa na hora: toca o MP3 e a página acompanha a música.</span></div></li>
-      <li><div class="ic" style="color:var(--green)">▶</div><div><b>Rolar sem música (topo)</b><span>Liga e pausa só a rolagem da página, sem som. Começa na hora.</span></div></li>
-      <li><div class="ic">− +</div><div><b>Velocidade da rolagem</b><span>100% = a página termina junto com a música. Vai de 10% a 800%, e os passos ficam maiores nas velocidades altas. Fica gravado por música.</span></div></li>
-      <li><div class="ic">▯▯</div><div><b>Duas colunas</b><span>Em ☰ › Leitura. Com o celular deitado ou no tablet, mostra duas colunas e vira a página sozinho. Na vertical, volta a 1 coluna.</span></div></li>
+      <li><div class="ic">📖</div><div><b>Páginas</b><span>A música aparece em páginas, sem rolar. Em ☰ › Leitura, escolha 1 ou 2 colunas, em qualquer aparelho e em pé ou deitado.</span></div></li>
+      <li><div class="ic">▶</div><div><b>Tocar a música (rodapé)</b><span>Começa na hora: toca o MP3 e a página vira sozinha no tempo da música.</span></div></li>
+      <li><div class="ic" style="color:var(--green)">▶</div><div><b>Virar sem música (topo)</b><span>Liga e pausa só a virada automática, sem som. Começa na hora.</span></div></li>
+      <li><div class="ic">‹ ›</div><div><b>Virar manualmente</b><span>Toque na lateral da cifra, deslize o dedo, use as setas ‹ › abaixo da cifra ou o pedal Bluetooth.</span></div></li>
+      <li><div class="ic">− +</div><div><b>Velocidade</b><span>100% = a última página chega junto com o fim da música. Vai de 10% a 800% e fica gravado por música.</span></div></li>
       <li><div class="ic">🎤</div><div><b>Minha voz</b><span>No modo Vocal, escolha seu nome para destacar suas entradas.</span></div></li>
-      <li><div class="ic">⛶</div><div><b>Modo palco</b><span>Tela cheia e tela acesa. Segure ‹ ou › por 1 segundo para trocar de música.</span></div></li>
+      <li><div class="ic">⛶</div><div><b>Modo palco</b><span>Tela cheia e tela acesa. Segure ‹ ou › do rodapé por 1 segundo para trocar de música.</span></div></li>
     </ul>
-    <div class="tip">Antes da cantata, abra cada música uma vez com internet. Assim a rolagem fica no tempo certo.</div>
+    <div class="tip">Antes da cantata, abra cada música uma vez com internet. Assim a virada de página fica no tempo certo.</div>
     <div class="mact">
       <button id="tutClose" class="btn primary" type="button">Fechar</button>
       <button id="tutNever" class="btn" type="button">Fechar e não mostrar novamente</button>
@@ -304,7 +326,7 @@ var VOCAL=JSON.parse($('vocalData').textContent);
 var VOICES=['Giovanna','Ester','Amanda','Everton','Jojo','Pedro','Henne'];
 var LS={get:function(k,d){try{var v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
 var body=document.body,audio=$('audio'),sheet=$('sheetMusic'),pager=$('pager');
-var S={i:Math.max(0,Math.min(SONGS.length-1,parseInt(LS.get('v14song','0'),10)||0)),role:LS.get('v14role','band'),mode:LS.get('v14mode','chart'),inst:LS.get('v14inst','1')==='1',font:parseFloat(LS.get('v14font','16'))||16,voice:LS.get('v14voice',''),cols:LS.get('v14cols','1')};
+var S={i:Math.max(0,Math.min(SONGS.length-1,parseInt(LS.get('v14song','0'),10)||0)),role:LS.get('v14role','band'),mode:LS.get('v14mode','chart'),inst:LS.get('v14inst','1')==='1',font:parseFloat(LS.get('v14font','16'))||16,voice:LS.get('v14voice',''),cols:LS.get('v14cols','1')==='2'?'2':'1',read:LS.get('v15read','page')==='scroll'?'scroll':'page'};
 function song(){return SONGS[S.i]}
 function toast(t,ms){var e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(function(){e.classList.remove('show')},ms||1600)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -318,7 +340,6 @@ var MOON='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="cu
 function applyTheme(){
   var t=themeNow();document.documentElement.setAttribute('data-theme',t);
   var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',t==='dark'?'#1e1e1e':'#ffffff');
-  // o botão mostra o tema para o qual vai mudar
   var html=t==='dark'?SUN+'<span class="tn">Modo claro</span>':MOON+'<span class="tn">Modo escuro</span>';
   $('themeBtn').innerHTML=html;$('themeTop').innerHTML=html;
   var lab=t==='dark'?'Mudar para o modo claro':'Mudar para o modo escuro';
@@ -347,18 +368,15 @@ function keyName(st){var k=song().key||'';if(!keyRoot(k))return k||'—';return 
 /* ---------- RENDER ---------- */
 function pairHTML(ly,an,st){
   var marks={};an.forEach(function(a){var i=Math.min(a[0],ly.length);var c=tChord(a[1],st);marks[i]=marks[i]?marks[i]+' '+c:c});
-  var out='',chars=ly.split(''),i=0,word='',cur=null,started=false;
+  var chars=ly.split(''),i=0,words=[],wcur=[],segs=[],sch=null,stx='';
   function seg(ch,tx){return '<span class="sg"><span class="ch'+(ch?' has':'')+'">'+esc(ch||'')+'</span><span class="ly">'+esc(tx)+'</span></span>'}
-  var words=[],wcur=[];var segs=[];var sch=null,stx='';
-  // monta segmentos por acorde
   for(i=0;i<=chars.length;i++){
     if(i in marks||i===chars.length){if(stx!==''||sch!==null)segs.push([sch,stx]);sch=(i in marks)?marks[i]:null;stx='';if(i===chars.length){if(sch!==null)segs.push([sch,' ']);break}}
     stx+=chars[i];
   }
-  // quebra segmentos em palavras (quebra de linha só nos espaços)
   segs.forEach(function(s){var parts=[],buf='';for(var q=0;q<s[1].length;q++){buf+=s[1][q];if(s[1][q]===' '&&(q+1>=s[1].length||s[1][q+1]!==' ')){parts.push(buf);buf=''}}if(buf!==''||!parts.length)parts.push(buf);parts.forEach(function(p,k){wcur.push([k===0?s[0]:null,p]);if(/ $/.test(p)){words.push(wcur);wcur=[]}})});
   if(wcur.length)words.push(wcur);
-  words.forEach(function(w){out+='<span class="w">'+w.map(function(x){return seg(x[0],x[1])}).join('')+'</span>'});
+  var out='';words.forEach(function(w){out+='<span class="w">'+w.map(function(x){return seg(x[0],x[1])}).join('')+'</span>'});
   return out||'&nbsp;';
 }
 function chordsOnly(an,st){return an.map(function(a){return tChord(a[1],st)}).join('   ')}
@@ -389,7 +407,6 @@ function renderVocal(){
   var s=song(),v=VOCAL[s.id],h='';
   $('vlead').textContent=v&&v.lead?('Solo: '+v.lead):'';
   if(!v){sheet.innerHTML='<div class="vnote">Sem mapa vocal para esta música.</div>';return}
-  if(s.vnote)h+='<div class="vnote">'+esc(s.vnote)+'</div>';
   v.s.forEach(function(sec){
     var mine=S.voice&&sec.c.some(function(c){return c.w.indexOf(S.voice)>=0});
     h+='<div class="vsec'+(mine?' mine':'')+'">';
@@ -405,6 +422,7 @@ function render(){
   body.classList.toggle('noInst',!S.inst);
   body.classList.toggle('hasVoice',S.role==='vocal'&&!!S.voice);
   $('roleBand').className=S.role==='band'?'onB':'';$('roleVocal').className=S.role==='vocal'?'onV':'';
+  document.querySelectorAll('.roleb').forEach(function(b){b.classList.toggle('on',b.dataset.role===S.role)});
   $('roleBand').setAttribute('aria-selected',S.role==='band');$('roleVocal').setAttribute('aria-selected',S.role==='vocal');
   $('title').textContent=s.order+'. '+s.title;
   $('pos').textContent=(s.artist?s.artist+' · ':'')+(s.meta||'')+(s.meta?' · ':'')+(S.i+1)+'/'+SONGS.length;
@@ -415,11 +433,13 @@ function render(){
   sheet.style.fontSize=S.font+'px';
   if(S.role==='vocal')renderVocal();else renderBand();
   document.querySelectorAll('.mode').forEach(function(b){b.classList.toggle('on',b.dataset.mode===S.mode)});
-  document.querySelectorAll('.colb').forEach(function(b){b.classList.toggle('on',b.dataset.c===S.cols)});
+  document.querySelectorAll('.colb').forEach(function(b){b.classList.toggle('on',b.dataset.c===S.cols);b.classList.toggle('dim',S.read==='scroll')});
+  document.querySelectorAll('.rdb').forEach(function(b){b.classList.toggle('on',b.dataset.r===S.read)});
+  $('rdInfo').textContent=S.read==='page'?'Páginas sem rolar, em 1 ou 2 colunas, em qualquer aparelho. Se a letra ficar pequena, use A+ ou volte a 1 coluna.':'Rolagem contínua: 1 coluna. As colunas só valem no modo Virar página.';
   $('showInst').checked=S.inst;
   fillVoices();songList();spShow();
   $('bpm').value=bpmNow();
-  layout(true);
+  layout(true);setRollUI();
 }
 function fillVoices(){
   ['voiceSel','voiceSel2'].forEach(function(id){var e=$(id);e.innerHTML='<option value="">— Ver todos —</option>'+VOICES.map(function(n){return '<option'+(n===S.voice?' selected':'')+'>'+n+'</option>'}).join('')});
@@ -429,50 +449,74 @@ function songList(){
 }
 $('songList').addEventListener('click',function(e){var b=e.target.closest('.songBtn');if(b){go(parseInt(b.dataset.i,10));closeMenu()}});
 
-/* ---------- COLUNAS / PÁGINAS ---------- */
-var PG={on:false,n:1,p:0,step:0};
-function wantCols2(){return S.cols==='2'}
-function canCols2(){return window.innerWidth>=680}
+/* ---------- PÁGINAS (1 ou 2 colunas, sempre ativas no modo Virar página) ---------- */
+var PG={on:false,n:1,p:0,step:0,frac:[0]};
+var R={on:false,t:0,off:0,last:0,acc:0,raf:0,lastP:0,viaMusic:false};
+function dur(){var s=song();if(audio.duration&&isFinite(audio.duration)&&audio._sid===s.id)return audio.duration;var d=parseFloat(LS.get('v14dur_'+s.id,''));return d>0?d:(s.dur||240)}
+function audioPlaying(){return audio._sid===song().id&&!audio.paused}
+function pageAt(t){var f=t/dur();for(var p=PG.n-1;p>0;p--){if(f>=PG.frac[p]-1e-9)return p}return 0}
 function layout(reset){
-  var two=wantCols2()&&canCols2();
-  $('rotNote').classList.toggle('show',wantCols2()&&!canCols2());
-  body.classList.toggle('cols2',two);PG.on=two;
-  if(!two){sheet.style.height='';sheet.style.transform='';pager.style.height='';PG.n=1;PG.p=0;return}
-  var top=$('stickTop').getBoundingClientRect().bottom;
-  var bar=body.classList.contains('stage')?70:80;
-  var extra=$('legend').offsetHeight+($('rotNote').offsetHeight||0)+(S.role==='vocal'?52:0)+64;
-  var H=Math.max(220,Math.floor(window.innerHeight-top-bar-extra));
+  var pm=S.read==='page',two=pm&&S.cols==='2';
+  body.classList.toggle('pg',pm);body.classList.toggle('cols2',two);PG.on=pm;
+  if(!pm){sheet.style.height='';sheet.style.transform='';sheet.style.columnCount='';sheet.style.columnGap='';pager.style.height='';PG.n=1;PG.p=0;PG.frac=[0];return}
+  window.scrollTo(0,0);
+  sheet.style.transform='none';
+  var W=pager.clientWidth,G=W<520?16:28;
+  sheet.style.columnCount=two?'2':'1';sheet.style.columnGap=G+'px';
+  var pt=pager.getBoundingClientRect().top,barTop=$('bottomBar').getBoundingClientRect().top;
+  var pb=$('pageBar').offsetHeight||36;
+  var H=Math.max(140,Math.floor(barTop-pt-pb-14));
   pager.style.height=H+'px';sheet.style.height=H+'px';
-  var W=pager.clientWidth,G=28;PG.step=W+G;
-  var r0=sheet.getBoundingClientRect().left+(PG.p*PG.step),mx=0;
-  Array.prototype.forEach.call(sheet.children,function(c){var r=c.getBoundingClientRect();if(r.width||r.height)mx=Math.max(mx,r.right-r0)});
-  PG.n=Math.max(1,Math.ceil((mx-2)/PG.step));
-  if(reset)PG.p=0;PG.p=Math.min(PG.p,PG.n-1);
-  showPage();
+  PG.step=pager.clientWidth+G;
+  var left0=sheet.getBoundingClientRect().left,wts=[],maxPage=0;
+  Array.prototype.forEach.call(sheet.children,function(c){
+    var rs=c.getClientRects();
+    for(var q=0;q<rs.length;q++){var r=rs[q];if(!r.width&&!r.height)continue;var pi=Math.max(0,Math.floor((r.left-left0+3)/PG.step));wts[pi]=(wts[pi]||0)+r.height;if(pi>maxPage)maxPage=pi}
+  });
+  PG.n=maxPage+1;
+  var tot=0,k;for(k=0;k<PG.n;k++){wts[k]=Math.max(1,wts[k]||0);tot+=wts[k]}
+  PG.frac=[];var acc=0;for(k=0;k<PG.n;k++){PG.frac.push(acc/tot);acc+=wts[k]}
+  var p;if(R.on)p=pageAt(R.t);else if(reset)p=0;else p=Math.min(PG.p,PG.n-1);
+  PG.p=p;R.lastP=p;showPage();
 }
 function showPage(){
   sheet.style.transform='translateX('+(-PG.p*PG.step)+'px)';
   $('pageInfo').textContent='Página '+(PG.p+1)+'/'+PG.n;
 }
 function setPage(p,user){
-  p=Math.max(0,Math.min(PG.n-1,p));if(p===PG.p&&!user)return;PG.p=p;showPage();
-  if(user){R.lastP=p;if(audio.paused||audio._sid!==song().id)R.t=p*dur()/PG.n+0.01}
+  if(!PG.on)return;
+  p=Math.max(0,Math.min(PG.n-1,p));
+  if(p!==PG.p){PG.p=p;showPage()}
+  if(user){
+    R.lastP=p;var tt=PG.frac[p]*dur()+0.01;R.t=tt;
+    if(R.on&&audioPlaying())R.off=tt-audio.currentTime*(sp()/100);
+  }
 }
 $('pgPrev').addEventListener('click',function(){setPage(PG.p-1,true)});
 $('pgNext').addEventListener('click',function(){setPage(PG.p+1,true)});
-pager.addEventListener('click',function(e){
-  if(!PG.on)return;var r=pager.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;
-  if(x<0.3)setPage(PG.p-1,true);else if(x>0.7)setPage(PG.p+1,true);
+var sx=null,sy=0;
+pager.addEventListener('pointerdown',function(e){if(!PG.on)return;sx=e.clientX;sy=e.clientY});
+pager.addEventListener('pointercancel',function(){sx=null});
+pager.addEventListener('pointerup',function(e){
+  if(!PG.on||sx===null)return;var dx=e.clientX-sx,dy=e.clientY-sy;sx=null;
+  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3){setPage(PG.p+(dx<0?1:-1),true);return}
+  if(Math.abs(dx)<14&&Math.abs(dy)<14){var r=pager.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;if(x<.3)setPage(PG.p-1,true);else if(x>.7)setPage(PG.p+1,true)}
 });
-var rsT;window.addEventListener('resize',function(){clearTimeout(rsT);rsT=setTimeout(function(){layout(false)},150)});
+var rsT;function relayoutSoon(){clearTimeout(rsT);rsT=setTimeout(function(){layout(false)},120)}
+window.addEventListener('resize',relayoutSoon);
 window.addEventListener('orientationchange',function(){setTimeout(function(){layout(false)},300)});
-document.querySelectorAll('.colb').forEach(function(b){b.addEventListener('click',function(){S.cols=b.dataset.c;LS.set('v14cols',S.cols);render();if(S.cols==='2'&&!canCols2())toast('Gire o celular para ver 2 colunas',1800)})});
+if(window.ResizeObserver){try{new ResizeObserver(relayoutSoon).observe($('stickTop'))}catch(e){}}
+document.querySelectorAll('.colb').forEach(function(b){b.addEventListener('click',function(){S.cols=b.dataset.c;LS.set('v14cols',S.cols);render();if(S.read==='scroll')toast('As colunas valem no modo Virar página',1800)})});
+document.querySelectorAll('.rdb').forEach(function(b){b.addEventListener('click',function(){S.read=b.dataset.r;LS.set('v15read',S.read);if(R.on)autoOff();window.scrollTo(0,0);render()})});
 
-/* ---------- DURAÇÃO / VELOCIDADE ---------- */
+/* ---------- VELOCIDADE ---------- */
 function src(s){return s.audio||('assets/'+s.id+'.mp3')}
-function dur(){var s=song();if(audio.duration&&isFinite(audio.duration)&&audio._sid===s.id)return audio.duration;var d=parseFloat(LS.get('v14dur_'+s.id,''));return d>0?d:(s.dur||240)}
 function sp(){var v=parseInt(LS.get('v14sp_'+song().id,'100'),10);return isNaN(v)?100:Math.max(10,Math.min(800,v))}
-function setSp(v){v=Math.max(10,Math.min(800,Math.round(v)));LS.set('v14sp_'+song().id,String(v));spShow()}
+function setSp(v){
+  var oldK=sp()/100;v=Math.max(10,Math.min(800,Math.round(v)));LS.set('v14sp_'+song().id,String(v));
+  if(R.on&&PG.on&&audioPlaying()){var t=audio.currentTime*oldK+R.off;R.off=t-audio.currentTime*(v/100)}
+  spShow();
+}
 function spStep(v,dir){if(dir>0)return v<100?10:v<300?25:50;return v<=100?10:v<=300?25:50}
 function spShow(){if(document.activeElement!==$('spIn'))$('spIn').value=sp();$('durInfo').textContent='Duração usada: '+fmt(dur())+(audio._sid===song().id&&audio.duration?' (do áudio)':' (estimada — abra a música com internet uma vez)')}
 $('spDown').addEventListener('click',function(){var v=sp();setSp(v-spStep(v,-1))});
@@ -480,66 +524,84 @@ $('spUp').addEventListener('click',function(){var v=sp();setSp(v+spStep(v,1))});
 $('spIn').addEventListener('change',function(){var v=parseInt(this.value,10);if(isNaN(v))v=100;setSp(v);this.value=sp()});
 function fmt(t){t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+('0'+t%60).slice(-2)}
 
-/* ---------- ROLAGEM ---------- */
-var R={on:false,t:0,last:0,acc:0,raf:0,lastP:0};
-function rolling(){return R.on||!audio.paused}
-function setRollUI(){body.classList.toggle('rolling',rolling());$('rollBtn').classList.toggle('on',R.on);$('rollBtn').textContent=R.on?'❚❚':'▶';$('rollLbl').textContent=R.on?'Rolando':(audio.paused?'Rolagem':'Com a música');$('play').textContent=audio.paused?'▶':'❚❚';stageAuto()}
+/* ---------- VIRADA / ROLAGEM AUTOMÁTICA ----------
+   R.on = automático ligado. Tempo vem do áudio (se tocando) ou de um relógio próprio.
+   Página: usa as frações de conteúdo de cada página. Rolagem contínua: modo antigo. */
+function setRollUI(){
+  body.classList.toggle('auto',R.on);
+  $('rollBtn').classList.toggle('on',R.on);$('rollBtn').textContent=R.on?'❚❚':'▶';
+  $('rollLbl').textContent=R.on?(audioPlaying()?'Com a música':(S.read==='page'?'Virando…':'Rolando')):(S.read==='page'?'Virar página':'Rolagem');
+  $('play').textContent=audio.paused?'▶':'❚❚';
+  stageAuto();
+}
 function startLoop(){if(!R.raf){R.last=performance.now();R.raf=requestAnimationFrame(frame)}}
 function frame(now){
-  R.raf=0;var dt=Math.min(0.25,(now-R.last)/1000);R.last=now;
-  var active=R.on||!audio.paused;if(!active)return;
-  var k=sp()/100,D=dur();
-  if(!audio.paused&&audio._sid===song().id){R.t=audio.currentTime*k}else R.t+=dt*k;
-  if(PG.on){var per=D/PG.n;var p=Math.min(PG.n-1,Math.max(0,Math.floor(R.t/per)));if(p!==R.lastP){R.lastP=p;if(p!==PG.p)setPage(p,false)}if(R.on&&R.t>=D){R.on=false;setRollUI();return}}
-  else{
+  R.raf=0;if(!R.on)return;
+  var dt=Math.min(.25,(now-R.last)/1000);R.last=now;var k=sp()/100,D=dur();
+  if(PG.on){
+    if(audioPlaying())R.t=audio.currentTime*k+R.off;else R.t+=dt*k;
+    var p=pageAt(R.t);if(p!==R.lastP){R.lastP=p;if(p!==PG.p){PG.p=p;showPage()}}
+    if(!audioPlaying()&&R.t>=D){autoOff();return}
+  }else{
     var max=document.documentElement.scrollHeight-window.innerHeight;
     if(max>0){R.acc+=max/D*k*dt;var px=Math.floor(R.acc);if(px>=1){window.scrollBy(0,px);R.acc-=px}
-      if(R.on&&window.scrollY>=max-1){R.on=false;setRollUI();return}}
+      if(!audioPlaying()&&window.scrollY>=max-1){autoOff();return}}
   }
   R.raf=requestAnimationFrame(frame);
 }
-function roll(on){
-  R.on=on;
-  if(on){if(PG.on){if(PG.p>=PG.n-1&&PG.n>1){setPage(0,true)}R.t=PG.p*dur()/PG.n+0.01;R.lastP=PG.p}else{if(window.scrollY>=document.documentElement.scrollHeight-window.innerHeight-2)window.scrollTo(0,0)}R.acc=0;startLoop()}
-  setRollUI();
+function autoOn(){
+  R.on=true;R.acc=0;R.viaMusic=audioPlaying();var k=sp()/100;
+  if(PG.on){
+    var cur=audioPlaying()?audio.currentTime*k+R.off:R.t;
+    if(pageAt(cur)===PG.p){R.t=cur}else{var tt=PG.frac[PG.p]*dur()+0.01;R.t=tt;R.off=audioPlaying()?tt-audio.currentTime*k:0}
+    R.lastP=PG.p;
+  }else if(window.scrollY>=document.documentElement.scrollHeight-window.innerHeight-2){window.scrollTo(0,0)}
+  startLoop();setRollUI();
 }
-$('rollBtn').addEventListener('click',function(){roll(!R.on)});
+function autoOff(){R.on=false;R.viaMusic=false;setRollUI()}
+$('rollBtn').addEventListener('click',function(){R.on?autoOff():autoOn()});
 
 /* ---------- ÁUDIO ---------- */
 function loadAudio(){var s=song();if(audio._sid!==s.id){audio._sid=s.id;audio.src=src(s);audio.load()}}
 audio.addEventListener('loadedmetadata',function(){if(audio.duration&&isFinite(audio.duration)){LS.set('v14dur_'+audio._sid,String(audio.duration));spShow();updTime()}});
 audio.addEventListener('timeupdate',updTime);
-audio.addEventListener('play',function(){R.acc=0;startLoop();setRollUI()});
-audio.addEventListener('pause',setRollUI);
-audio.addEventListener('ended',function(){setRollUI()});
+audio.addEventListener('play',function(){setRollUI()});
+audio.addEventListener('pause',function(){if(R.on&&R.viaMusic)autoOff();else setRollUI()});
+audio.addEventListener('ended',function(){if(R.on)autoOff();else setRollUI()});
 audio.addEventListener('error',function(){if(audio._want){toast('Áudio não encontrado: '+src(song()),2600);audio._want=false}setRollUI()});
 function updTime(){var d=dur();$('time').textContent=fmt(audio._sid===song().id?audio.currentTime:0)+' / '+fmt(d);if(document.activeElement!==$('seek'))$('seek').value=d?Math.round((audio.currentTime/d)*1000):0}
+function syncToAudio(){
+  R.off=0;if(!PG.on)return;
+  var t=audio.currentTime*(sp()/100);R.t=t;var p=pageAt(t);R.lastP=p;PG.p=p;showPage();
+}
 function playToggle(){
   loadAudio();
-  if(audio.paused){audio._want=true;if(R.on){R.on=false}
-    if(PG.on&&audio.currentTime<0.5){setPage(0,false);R.lastP=0}
-    var p=audio.play();if(p&&p.catch)p.catch(function(){toast('Não consegui tocar o áudio: '+src(song()),2600)})}
-  else audio.pause();
+  if(audio.paused){
+    audio._want=true;
+    if(PG.on&&audio.currentTime<0.5){R.off=0;R.t=0;R.lastP=0;PG.p=0;showPage()}
+    var pr=audio.play();if(pr&&pr.catch)pr.catch(function(){toast('Não consegui tocar o áudio: '+src(song()),2600);if(R.on&&R.viaMusic)autoOff()});
+    autoOn();
+  }else{audio.pause();if(R.on)autoOff()}
   setRollUI();
 }
-$('play').addEventListener('click',function(){if(body.classList.contains('stage')&&$('bottomBar').classList.contains('hide'))return;playToggle()});
-$('seek').addEventListener('input',function(){loadAudio();var d=dur();if(d){try{audio.currentTime=this.value/1000*d}catch(e){}}});
-$('back').addEventListener('click',function(){loadAudio();try{audio.currentTime=Math.max(0,audio.currentTime-10)}catch(e){}});
-$('fwd').addEventListener('click',function(){loadAudio();try{audio.currentTime=Math.min(dur(),audio.currentTime+10)}catch(e){}});
+$('play').addEventListener('click',function(){playToggle()});
+$('seek').addEventListener('input',function(){loadAudio();var d=dur();if(d){try{audio.currentTime=this.value/1000*d}catch(e){}syncToAudio()}});
+$('back').addEventListener('click',function(){loadAudio();try{audio.currentTime=Math.max(0,audio.currentTime-10)}catch(e){}syncToAudio()});
+$('fwd').addEventListener('click',function(){loadAudio();try{audio.currentTime=Math.min(dur(),audio.currentTime+10)}catch(e){}syncToAudio()});
 
 /* ---------- NAVEGAÇÃO ---------- */
 function go(i){
   if(i<0||i>=SONGS.length)return;
-  var wasPlaying=!audio.paused;audio.pause();R.on=false;metroStop();
+  var wasPlaying=!audio.paused;audio.pause();R.on=false;R.viaMusic=false;metroStop();
   S.i=i;LS.set('v14song',String(i));audio._sid=null;audio.removeAttribute('src');
-  window.scrollTo(0,0);PG.p=0;R.t=0;R.lastP=0;render();loadAudio();setRollUI();updTime();
+  window.scrollTo(0,0);PG.p=0;R.t=0;R.off=0;R.lastP=0;render();loadAudio();updTime();
   if(wasPlaying)toast(song().title,900);
 }
 function holdNav(btn,dir){
   var t=null;
   function stage(){return body.classList.contains('stage')}
-  btn.addEventListener('click',function(e){if(stage())return;go(S.i+dir)});
-  btn.addEventListener('pointerdown',function(e){if(!stage())return;btn.classList.add('holding');t=setTimeout(function(){btn.classList.remove('holding');go(S.i+dir)},900)});
+  btn.addEventListener('click',function(){if(stage())return;go(S.i+dir)});
+  btn.addEventListener('pointerdown',function(){if(!stage())return;btn.classList.add('holding');t=setTimeout(function(){btn.classList.remove('holding');t=null;go(S.i+dir)},900)});
   ['pointerup','pointerleave','pointercancel'].forEach(function(ev){btn.addEventListener(ev,function(){if(t){clearTimeout(t);t=null}if(btn.classList.contains('holding')){btn.classList.remove('holding');toast('Segure por 1 segundo para trocar',1100)}})});
   btn.addEventListener('contextmenu',function(e){e.preventDefault()});
 }
@@ -548,10 +610,11 @@ holdNav($('prev'),-1);holdNav($('next'),1);
 /* ---------- PAPEL / MODOS ---------- */
 $('roleBand').addEventListener('click',function(){S.role='band';LS.set('v14role','band');render()});
 $('roleVocal').addEventListener('click',function(){S.role='vocal';LS.set('v14role','vocal');render()});
+document.querySelectorAll('.roleb').forEach(function(b){b.addEventListener('click',function(){S.role=b.dataset.role;LS.set('v14role',S.role);render()})});
 document.querySelectorAll('.mode').forEach(function(b){b.addEventListener('click',function(){S.mode=b.dataset.mode;LS.set('v14mode',S.mode);render()})});
 $('showInst').addEventListener('change',function(){S.inst=this.checked;LS.set('v14inst',S.inst?'1':'0');render()});
 ['voiceSel','voiceSel2'].forEach(function(id){$(id).addEventListener('change',function(){S.voice=this.value;LS.set('v14voice',S.voice);render()})});
-$('fontDown').addEventListener('click',function(){S.font=Math.max(11,S.font-1);LS.set('v14font',String(S.font));render()});
+$('fontDown').addEventListener('click',function(){S.font=Math.max(10,S.font-1);LS.set('v14font',String(S.font));render()});
 $('fontUp').addEventListener('click',function(){S.font=Math.min(30,S.font+1);LS.set('v14font',String(S.font));render()});
 function setTr(n){if(!keyRoot(song().key))return;n=n%12;LS.set('v14tr_'+song().id,String(n));render()}
 $('toneDown').addEventListener('click',function(){setTr(tr()-1)});
@@ -568,7 +631,7 @@ $('shade').addEventListener('click',function(e){if(e.target===this)closeMenu()})
 var wake=null,hideT=null;
 function stageAuto(){
   clearTimeout(hideT);$('bottomBar').classList.remove('hide');
-  if(body.classList.contains('stage')&&rolling())hideT=setTimeout(function(){$('bottomBar').classList.add('hide')},3000);
+  if(body.classList.contains('stage')&&(R.on||audioPlaying()))hideT=setTimeout(function(){$('bottomBar').classList.add('hide')},3000);
 }
 function enterStage(){
   closeMenu();body.classList.add('stage');
@@ -596,7 +659,7 @@ document.addEventListener('keydown',function(e){
   if(fw.indexOf(k)<0&&bk.indexOf(k)<0)return;
   e.preventDefault();
   if(PG.on){setPage(PG.p+(fw.indexOf(k)>=0?1:-1),true);stageAuto();return}
-  roll(!R.on);
+  R.on?autoOff():autoOn();
 });
 
 /* ---------- BPM / METRÔNOMO ---------- */
@@ -634,7 +697,7 @@ $('insClose').addEventListener('click',function(){closeModal('insModal')});
 $('insNever').addEventListener('click',function(){LS.set('v14insNever','1');closeModal('insModal')});
 
 /* ---------- INÍCIO ---------- */
-applyTheme();render();loadAudio();setRollUI();updTime();
+applyTheme();render();loadAudio();updTime();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){layout(false)});
 if(LS.get('v14tutNever','')!=='1')setTimeout(function(){openModal('tutModal')},300);else maybeInstall();
 })();
