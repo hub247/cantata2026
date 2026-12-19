@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Cantata 2026">
-<title>Cantata 2026 · V15</title>
+<title>Cantata 2026 · V16</title>
 <script>
 (function(){var c=null;try{c=localStorage.getItem('v14theme')}catch(e){}
 if(c!=='dark'&&c!=='light'){c=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'}
@@ -20,11 +20,10 @@ document.documentElement.setAttribute('data-theme',c);})();
 :root{--safe:env(safe-area-inset-bottom,0px);--mono:"Roboto Mono","SFMono-Regular",Menlo,Consolas,"Liberation Mono","Courier New",monospace}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;min-width:300px}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;min-width:300px;overflow:hidden;height:100vh;height:100dvh}
 button,input,select{font:inherit}
 .btn{position:relative;overflow:hidden;min-width:44px;min-height:44px;border:1px solid var(--btnb);background:var(--btn);color:var(--btntx);border-radius:12px;font-weight:800;padding:8px 11px;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .btn.on,.btn.primary{background:var(--acc);border-color:var(--acc);color:var(--acctx)}
-.btn.dim{opacity:.55}
 .btn::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--acc)}
 .btn.holding::after{width:100%;transition:width .9s linear}
 .stick{position:sticky;top:0;z-index:20;background:var(--bar);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
@@ -54,14 +53,18 @@ body.auto .speed .lbl{color:var(--green)}
 .spin::-webkit-inner-spin-button,.spin::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 .altBanner{display:none;background:var(--warnbg);border-top:1px solid var(--warnb);color:var(--warntx);font-weight:800;font-size:13px;text-align:center;padding:5px 8px}
 .altBanner.show{display:block}
-.main{max-width:1100px;margin:auto;padding:8px 8px calc(84px + var(--safe))}
+.main{max-width:1100px;margin:auto;padding:8px 8px 0}
 .legend{display:flex;gap:14px;align-items:center;font-size:11px;color:var(--mut);margin:0 4px 8px;flex-wrap:wrap}
 .lg{display:flex;gap:5px;align-items:center;font-weight:800}
 .sw{width:22px;height:4px;border-radius:4px;display:inline-block}
 .sw.bass{background:var(--bass)}.sw.drum{background:var(--drum)}
-.paper{background:var(--bg);padding:10px 6px;min-height:60vh;position:relative}
-#pager{position:relative}
+.paper{background:var(--bg);padding:10px 6px 4px;position:relative}
+/* PÁGINAS: 1 coluna = página + rolagem livre; 2 colunas = só páginas */
+#pager{position:relative;overflow:hidden;touch-action:pan-y;scrollbar-width:thin}
+body.cols1 #pager{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scroll-behavior:smooth}
+body.cols2 #pager{overflow:hidden}
 #sheetMusic{font-family:var(--mono);font-size:16px;line-height:1.2}
+body.cols2 #sheetMusic{column-fill:auto;column-rule:1px solid var(--line);transition:transform .3s ease;will-change:transform}
 .row{position:relative;padding-left:20px;margin:0 0 .55em;break-inside:avoid;-webkit-column-break-inside:avoid;page-break-inside:avoid}
 .rails{position:absolute;left:2px;top:0;bottom:-.55em;display:flex;gap:4px}
 .rail{width:4px;border-radius:3px;opacity:.13}
@@ -101,15 +104,7 @@ body.hasVoice .vsec:not(.mine) .vlines{opacity:.5}
 body.vocal .bandOnly{display:none!important}
 body:not(.vocal) .vocalOnly{display:none!important}
 body.vocal #play.primary{background:var(--lil);border-color:var(--lil);color:var(--liltx)}
-/* ===== MODO PÁGINAS (padrão): 1 ou 2 colunas, sem rolagem ===== */
-body.pg{overflow:hidden;height:100vh;height:100dvh}
-body.pg .main{padding-bottom:0}
-body.pg .paper{min-height:0;padding-bottom:4px}
-body.pg #pager{overflow:hidden;touch-action:pan-y;-webkit-user-select:none;user-select:none}
-body.pg #sheetMusic{column-fill:auto;transition:transform .3s ease;will-change:transform}
-body.pg.cols2 #sheetMusic{column-rule:1px solid var(--line)}
-.pageBar{display:none;align-items:center;justify-content:center;gap:12px;margin-top:6px;font-size:12px;color:var(--mut);font-weight:800}
-body.pg .pageBar{display:flex}
+.pageBar{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:6px;font-size:12px;color:var(--mut);font-weight:800}
 .pageBar .btn{min-height:34px;min-width:44px;padding:2px 8px}
 .bottom{position:fixed;z-index:25;left:50%;transform:translateX(-50%);bottom:calc(5px + var(--safe));width:min(1080px,calc(100% - 12px));height:62px;background:var(--bar);border:1px solid var(--btnb);border-radius:16px;display:grid;grid-template-columns:48px 48px 1fr 48px;gap:6px;align-items:center;padding:6px;box-shadow:0 8px 30px var(--shadow);transition:opacity .35s}
 .hide{opacity:0!important;pointer-events:none!important}
@@ -159,14 +154,12 @@ body.stage .head b{font-size:15px}
 body.stage .key{padding:5px 9px}
 body.stage .seg{display:none}
 body.stage .speed{min-height:44px;margin-bottom:5px}
-body.stage .main{max-width:none;padding:4px 6px calc(70px + var(--safe))}
-body.stage.pg .main{padding-bottom:0}
-body.stage .paper{padding:6px 4px;min-height:80vh}
-body.stage.pg .paper{min-height:0}
+body.stage .main{max-width:none;padding:4px 6px 0}
+body.stage .paper{padding:6px 4px 4px}
 body.stage .bottom{width:auto;grid-template-columns:52px 52px 52px;height:58px;gap:10px;padding:5px 8px}
 body.stage .mini{display:none}
 body.vocal.stage .bottom .btn.primary{background:var(--lil)}
-@media(max-width:480px){.main{padding-left:5px;padding-right:5px}.paper{padding:8px 2px}.head b{font-size:15px}.speed .lbl{font-size:12px}.speed,.seg{width:calc(100% - 10px)}.seg button{letter-spacing:.02em}}
+@media(max-width:480px){.main{padding-left:5px;padding-right:5px}.paper{padding:8px 2px 4px}.head b{font-size:15px}.speed .lbl{font-size:12px}.speed,.seg{width:calc(100% - 10px)}.seg button{letter-spacing:.02em}}
 @media(max-height:520px){
 .top{padding:2px 8px;grid-template-columns:42px 1fr auto auto auto}
 .top .btn{min-height:38px}
@@ -188,7 +181,7 @@ body.vocal.stage .bottom .btn.primary{background:var(--lil)}
 :focus-visible{outline:3px solid #7dd3fc;outline-offset:2px}
 </style>
 </head>
-<body>
+<body class="cols1">
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <div class="stick" id="stickTop">
   <header class="top">
@@ -241,8 +234,7 @@ body.vocal.stage .bottom .btn.primary{background:var(--lil)}
     <div class="grid3"><button class="btn thm" data-th="light" type="button">☀️ Claro</button><button class="btn thm" data-th="dark" type="button">🌙 Escuro</button><button class="btn thm" data-th="auto" type="button">📱 Celular</button></div>
     <div id="thInfo" class="small" style="margin-top:6px"></div>
     <h3>Leitura</h3>
-    <div class="grid"><button class="btn rdb" data-r="page" type="button">📖 Virar página</button><button class="btn rdb" data-r="scroll" type="button">↧ Rolagem contínua</button></div>
-    <div class="grid" style="margin-top:8px"><button class="btn colb" data-c="1" type="button">▯ 1 coluna</button><button class="btn colb" data-c="2" type="button">▯▯ 2 colunas</button></div>
+    <div class="grid"><button class="btn colb" data-c="1" type="button">▯ 1 coluna</button><button class="btn colb" data-c="2" type="button">▯▯ 2 colunas</button></div>
     <div id="rdInfo" class="small" style="margin-top:6px"></div>
     <div class="frow" style="margin-top:8px"><button id="fontDown" class="btn" type="button">A−</button><button id="fontUp" class="btn" type="button">A+</button><span class="small">tamanho da letra</span></div>
     <div class="bandOnly">
@@ -273,7 +265,7 @@ body.vocal.stage .bottom .btn.primary{background:var(--lil)}
     <div class="frow" style="margin-top:8px"><span class="small">BPM</span><button id="bpmDown" class="btn" type="button">−</button><input id="bpm" class="bpm" type="number" min="30" max="240" inputmode="numeric" aria-label="BPM"><button id="bpmUp" class="btn" type="button">+</button><button id="tap" class="btn" type="button">TAP</button></div>
     <div class="frow" style="margin-top:8px"><button id="metro" class="btn" type="button">♩ Metrônomo</button><div class="beats"><i></i><i></i><i></i><i></i></div></div>
     <div id="durInfo" class="small" style="margin-top:8px"></div>
-    <p class="small" style="margin-top:14px">Pedal Bluetooth e setas do teclado: viram a página (ou ligam e pausam a rolagem, no modo Rolagem contínua). Barra de espaço: toca e pausa a música.</p>
+    <p class="small" style="margin-top:14px">Pedal Bluetooth e setas do teclado: viram a página. Barra de espaço: toca e pausa a música.</p>
   </section>
 </div>
 <div id="tutModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="tutTitle">
@@ -283,10 +275,11 @@ body.vocal.stage .bottom .btn.primary{background:var(--lil)}
     <ul class="steps">
       <li><div class="ic">B|V</div><div><b>Banda ou Vocal</b><span>No topo, escolha BANDA (cifra e letra) ou VOCAL (mapa vocal). A escolha fica salva.</span></div></li>
       <li><div class="ic">☀️🌙</div><div><b>Tema claro ou escuro</b><span>Na primeira vez, o app segue o tema do celular. Toque no botão de tema, ao lado de VOCAL, para trocar. A escolha fica salva.</span></div></li>
-      <li><div class="ic">📖</div><div><b>Páginas</b><span>A música aparece em páginas, sem rolar. Em ☰ › Leitura, escolha 1 ou 2 colunas, em qualquer aparelho e em pé ou deitado.</span></div></li>
+      <li><div class="ic">▯</div><div><b>1 coluna</b><span>Vire a página ou role para baixo com o dedo, como preferir.</span></div></li>
+      <li><div class="ic">▯▯</div><div><b>2 colunas</b><span>Só viram página, sem rolar. Em ☰ › Leitura, escolha 1 ou 2 colunas, em qualquer aparelho e em pé ou deitado.</span></div></li>
       <li><div class="ic">▶</div><div><b>Tocar a música (rodapé)</b><span>Começa na hora: toca o MP3 e a página vira sozinha no tempo da música.</span></div></li>
       <li><div class="ic" style="color:var(--green)">▶</div><div><b>Virar sem música (topo)</b><span>Liga e pausa só a virada automática, sem som. Começa na hora.</span></div></li>
-      <li><div class="ic">‹ ›</div><div><b>Virar manualmente</b><span>Toque na lateral da cifra, deslize o dedo, use as setas ‹ › abaixo da cifra ou o pedal Bluetooth.</span></div></li>
+      <li><div class="ic">‹ ›</div><div><b>Virar manualmente</b><span>Toque na lateral da cifra, deslize o dedo para o lado, use as setas ‹ › abaixo da cifra ou o pedal Bluetooth.</span></div></li>
       <li><div class="ic">− +</div><div><b>Velocidade</b><span>100% = a última página chega junto com o fim da música. Vai de 10% a 800% e fica gravado por música.</span></div></li>
       <li><div class="ic">🎤</div><div><b>Minha voz</b><span>No modo Vocal, escolha seu nome para destacar suas entradas.</span></div></li>
       <li><div class="ic">⛶</div><div><b>Modo palco</b><span>Tela cheia e tela acesa. Segure ‹ ou › do rodapé por 1 segundo para trocar de música.</span></div></li>
@@ -326,8 +319,9 @@ var VOCAL=JSON.parse($('vocalData').textContent);
 var VOICES=['Giovanna','Ester','Amanda','Everton','Jojo','Pedro','Henne'];
 var LS={get:function(k,d){try{var v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
 var body=document.body,audio=$('audio'),sheet=$('sheetMusic'),pager=$('pager');
-var S={i:Math.max(0,Math.min(SONGS.length-1,parseInt(LS.get('v14song','0'),10)||0)),role:LS.get('v14role','band'),mode:LS.get('v14mode','chart'),inst:LS.get('v14inst','1')==='1',font:parseFloat(LS.get('v14font','16'))||16,voice:LS.get('v14voice',''),cols:LS.get('v14cols','1')==='2'?'2':'1',read:LS.get('v15read','page')==='scroll'?'scroll':'page'};
+var S={i:Math.max(0,Math.min(SONGS.length-1,parseInt(LS.get('v14song','0'),10)||0)),role:LS.get('v14role','band'),mode:LS.get('v14mode','chart'),inst:LS.get('v14inst','1')==='1',font:parseFloat(LS.get('v14font','16'))||16,voice:LS.get('v14voice',''),cols:LS.get('v14cols','1')==='2'?'2':'1'};
 function song(){return SONGS[S.i]}
+function isTwo(){return S.cols==='2'}
 function toast(t,ms){var e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(function(){e.classList.remove('show')},ms||1600)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 
@@ -433,9 +427,8 @@ function render(){
   sheet.style.fontSize=S.font+'px';
   if(S.role==='vocal')renderVocal();else renderBand();
   document.querySelectorAll('.mode').forEach(function(b){b.classList.toggle('on',b.dataset.mode===S.mode)});
-  document.querySelectorAll('.colb').forEach(function(b){b.classList.toggle('on',b.dataset.c===S.cols);b.classList.toggle('dim',S.read==='scroll')});
-  document.querySelectorAll('.rdb').forEach(function(b){b.classList.toggle('on',b.dataset.r===S.read)});
-  $('rdInfo').textContent=S.read==='page'?'Páginas sem rolar, em 1 ou 2 colunas, em qualquer aparelho. Se a letra ficar pequena, use A+ ou volte a 1 coluna.':'Rolagem contínua: 1 coluna. As colunas só valem no modo Virar página.';
+  document.querySelectorAll('.colb').forEach(function(b){b.classList.toggle('on',b.dataset.c===S.cols)});
+  $('rdInfo').textContent=isTwo()?'2 colunas: só vira a página, sem rolar. Se a letra ficar pequena, use A+ ou volte a 1 coluna.':'1 coluna: vire a página ou role para baixo com o dedo, como preferir.';
   $('showInst').checked=S.inst;
   fillVoices();songList();spShow();
   $('bpm').value=bpmNow();
@@ -449,56 +442,96 @@ function songList(){
 }
 $('songList').addEventListener('click',function(e){var b=e.target.closest('.songBtn');if(b){go(parseInt(b.dataset.i,10));closeMenu()}});
 
-/* ---------- PÁGINAS (1 ou 2 colunas, sempre ativas no modo Virar página) ---------- */
-var PG={on:false,n:1,p:0,step:0,frac:[0]};
-var R={on:false,t:0,off:0,last:0,acc:0,raf:0,lastP:0,viaMusic:false};
+/* ---------- PÁGINAS ----------
+   1 coluna: o texto fica numa caixa que também rola; as "páginas" são pontos de parada
+             (sem cortar linhas), e dá para virar a página ou rolar com o dedo.
+   2 colunas: só páginas (as colunas são feitas pelo navegador; páginas = deslocamento lateral). */
+var PG={n:1,p:0,step:0,frac:[0],starts:[0],progUntil:0};
+var R={on:false,t:0,off:0,last:0,raf:0,lastP:0,viaMusic:false};
 function dur(){var s=song();if(audio.duration&&isFinite(audio.duration)&&audio._sid===s.id)return audio.duration;var d=parseFloat(LS.get('v14dur_'+s.id,''));return d>0?d:(s.dur||240)}
 function audioPlaying(){return audio._sid===song().id&&!audio.paused}
 function pageAt(t){var f=t/dur();for(var p=PG.n-1;p>0;p--){if(f>=PG.frac[p]-1e-9)return p}return 0}
 function layout(reset){
-  var pm=S.read==='page',two=pm&&S.cols==='2';
-  body.classList.toggle('pg',pm);body.classList.toggle('cols2',two);PG.on=pm;
-  if(!pm){sheet.style.height='';sheet.style.transform='';sheet.style.columnCount='';sheet.style.columnGap='';pager.style.height='';PG.n=1;PG.p=0;PG.frac=[0];return}
-  window.scrollTo(0,0);
-  sheet.style.transform='none';
-  var W=pager.clientWidth,G=W<520?16:28;
-  sheet.style.columnCount=two?'2':'1';sheet.style.columnGap=G+'px';
+  var two=isTwo();
+  body.classList.toggle('cols2',two);body.classList.toggle('cols1',!two);
+  sheet.style.transform='';sheet.style.paddingBottom='';
+  var G=pager.clientWidth<520?16:28;
   var pt=pager.getBoundingClientRect().top,barTop=$('bottomBar').getBoundingClientRect().top;
   var pb=$('pageBar').offsetHeight||36;
   var H=Math.max(140,Math.floor(barTop-pt-pb-14));
-  pager.style.height=H+'px';sheet.style.height=H+'px';
-  PG.step=pager.clientWidth+G;
-  var left0=sheet.getBoundingClientRect().left,wts=[],maxPage=0;
-  Array.prototype.forEach.call(sheet.children,function(c){
-    var rs=c.getClientRects();
-    for(var q=0;q<rs.length;q++){var r=rs[q];if(!r.width&&!r.height)continue;var pi=Math.max(0,Math.floor((r.left-left0+3)/PG.step));wts[pi]=(wts[pi]||0)+r.height;if(pi>maxPage)maxPage=pi}
-  });
-  PG.n=maxPage+1;
-  var tot=0,k;for(k=0;k<PG.n;k++){wts[k]=Math.max(1,wts[k]||0);tot+=wts[k]}
+  pager.style.height=H+'px';
+  var wts=[],k;
+  if(two){
+    sheet.style.columnCount='2';sheet.style.columnGap=G+'px';sheet.style.height=H+'px';
+    pager.scrollTop=0;
+    PG.step=pager.clientWidth+G;
+    var left0=sheet.getBoundingClientRect().left,maxPage=0;
+    Array.prototype.forEach.call(sheet.children,function(c){
+      var rs=c.getClientRects();
+      for(var q=0;q<rs.length;q++){var r=rs[q];if(!r.width&&!r.height)continue;var pi=Math.max(0,Math.floor((r.left-left0+3)/PG.step));wts[pi]=(wts[pi]||0)+r.height;if(pi>maxPage)maxPage=pi}
+    });
+    PG.n=maxPage+1;PG.starts=[0];
+  }else{
+    sheet.style.columnCount='';sheet.style.columnGap='';sheet.style.height='';
+    var kids=Array.prototype.slice.call(sheet.children),base=sheet.getBoundingClientRect().top;
+    var tops=kids.map(function(c){return c.getBoundingClientRect().top-base});
+    var bots=kids.map(function(c,i){return tops[i]+c.getBoundingClientRect().height});
+    var total=sheet.getBoundingClientRect().height;
+    var starts=[0],i,j;
+    for(i=0;i<kids.length;i++){
+      var s0=starts[starts.length-1];
+      if(bots[i]>s0+H+1&&tops[i]>s0+1){
+        j=i;
+        if(j>0&&kids[j-1].classList.contains('ev')&&tops[j-1]>s0+1)j--;
+        else{while(j<kids.length-1&&kids[j].classList.contains('blank'))j++}
+        if(tops[j]>s0+1){starts.push(tops[j]);i=j}
+      }
+    }
+    PG.starts=starts;PG.n=starts.length;
+    for(k=0;k<PG.n;k++)wts[k]=(k+1<PG.n?starts[k+1]:total)-starts[k];
+    var pad=Math.max(0,starts[PG.n-1]+H-total);sheet.style.paddingBottom=pad+'px';
+  }
+  var tot=0;for(k=0;k<PG.n;k++){wts[k]=Math.max(1,wts[k]||0);tot+=wts[k]}
   PG.frac=[];var acc=0;for(k=0;k<PG.n;k++){PG.frac.push(acc/tot);acc+=wts[k]}
   var p;if(R.on)p=pageAt(R.t);else if(reset)p=0;else p=Math.min(PG.p,PG.n-1);
-  PG.p=p;R.lastP=p;showPage();
+  PG.p=p;R.lastP=p;showPage(true);
 }
-function showPage(){
-  sheet.style.transform='translateX('+(-PG.p*PG.step)+'px)';
-  $('pageInfo').textContent='Página '+(PG.p+1)+'/'+PG.n;
+function showPage(instant){
+  if(isTwo()){sheet.style.transform='translateX('+(-PG.p*PG.step)+'px)'}
+  else{
+    PG.progUntil=Date.now()+(instant?250:950);
+    if(instant)pager.style.scrollBehavior='auto';
+    pager.scrollTop=PG.starts[PG.p]||0;
+    if(instant)setTimeout(function(){pager.style.scrollBehavior=''},60);
+  }
+  updInfo();
 }
+function updInfo(){$('pageInfo').textContent='Página '+(PG.p+1)+'/'+PG.n}
 function setPage(p,user){
-  if(!PG.on)return;
   p=Math.max(0,Math.min(PG.n-1,p));
-  if(p!==PG.p){PG.p=p;showPage()}
+  PG.p=p;showPage(false);
   if(user){
     R.lastP=p;var tt=PG.frac[p]*dur()+0.01;R.t=tt;
     if(R.on&&audioPlaying())R.off=tt-audio.currentTime*(sp()/100);
   }
 }
+/* rolagem livre na 1 coluna: acompanha a página e, se a virada automática estiver ligada, continua dali */
+pager.addEventListener('scroll',function(){
+  if(isTwo()||Date.now()<PG.progUntil)return;
+  var st=pager.scrollTop,p=0,k;
+  for(k=0;k<PG.n;k++){if(PG.starts[k]<=st+6)p=k}
+  if(p!==PG.p){
+    PG.p=p;updInfo();
+    if(R.on){R.lastP=p;var tt=PG.frac[p]*dur()+0.01;R.t=tt;if(audioPlaying())R.off=tt-audio.currentTime*(sp()/100)}
+  }
+},{passive:true});
 $('pgPrev').addEventListener('click',function(){setPage(PG.p-1,true)});
 $('pgNext').addEventListener('click',function(){setPage(PG.p+1,true)});
 var sx=null,sy=0;
-pager.addEventListener('pointerdown',function(e){if(!PG.on)return;sx=e.clientX;sy=e.clientY});
+pager.addEventListener('pointerdown',function(e){sx=e.clientX;sy=e.clientY});
 pager.addEventListener('pointercancel',function(){sx=null});
 pager.addEventListener('pointerup',function(e){
-  if(!PG.on||sx===null)return;var dx=e.clientX-sx,dy=e.clientY-sy;sx=null;
+  if(sx===null)return;var dx=e.clientX-sx,dy=e.clientY-sy;sx=null;
   if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3){setPage(PG.p+(dx<0?1:-1),true);return}
   if(Math.abs(dx)<14&&Math.abs(dy)<14){var r=pager.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;if(x<.3)setPage(PG.p-1,true);else if(x>.7)setPage(PG.p+1,true)}
 });
@@ -506,15 +539,14 @@ var rsT;function relayoutSoon(){clearTimeout(rsT);rsT=setTimeout(function(){layo
 window.addEventListener('resize',relayoutSoon);
 window.addEventListener('orientationchange',function(){setTimeout(function(){layout(false)},300)});
 if(window.ResizeObserver){try{new ResizeObserver(relayoutSoon).observe($('stickTop'))}catch(e){}}
-document.querySelectorAll('.colb').forEach(function(b){b.addEventListener('click',function(){S.cols=b.dataset.c;LS.set('v14cols',S.cols);render();if(S.read==='scroll')toast('As colunas valem no modo Virar página',1800)})});
-document.querySelectorAll('.rdb').forEach(function(b){b.addEventListener('click',function(){S.read=b.dataset.r;LS.set('v15read',S.read);if(R.on)autoOff();window.scrollTo(0,0);render()})});
+document.querySelectorAll('.colb').forEach(function(b){b.addEventListener('click',function(){S.cols=b.dataset.c;LS.set('v14cols',S.cols);render()})});
 
 /* ---------- VELOCIDADE ---------- */
 function src(s){return s.audio||('assets/'+s.id+'.mp3')}
 function sp(){var v=parseInt(LS.get('v14sp_'+song().id,'100'),10);return isNaN(v)?100:Math.max(10,Math.min(800,v))}
 function setSp(v){
   var oldK=sp()/100;v=Math.max(10,Math.min(800,Math.round(v)));LS.set('v14sp_'+song().id,String(v));
-  if(R.on&&PG.on&&audioPlaying()){var t=audio.currentTime*oldK+R.off;R.off=t-audio.currentTime*(v/100)}
+  if(R.on&&audioPlaying()){var t=audio.currentTime*oldK+R.off;R.off=t-audio.currentTime*(v/100)}
   spShow();
 }
 function spStep(v,dir){if(dir>0)return v<100?10:v<300?25:50;return v<=100?10:v<=300?25:50}
@@ -524,13 +556,11 @@ $('spUp').addEventListener('click',function(){var v=sp();setSp(v+spStep(v,1))});
 $('spIn').addEventListener('change',function(){var v=parseInt(this.value,10);if(isNaN(v))v=100;setSp(v);this.value=sp()});
 function fmt(t){t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+('0'+t%60).slice(-2)}
 
-/* ---------- VIRADA / ROLAGEM AUTOMÁTICA ----------
-   R.on = automático ligado. Tempo vem do áudio (se tocando) ou de um relógio próprio.
-   Página: usa as frações de conteúdo de cada página. Rolagem contínua: modo antigo. */
+/* ---------- VIRADA AUTOMÁTICA ---------- */
 function setRollUI(){
   body.classList.toggle('auto',R.on);
   $('rollBtn').classList.toggle('on',R.on);$('rollBtn').textContent=R.on?'❚❚':'▶';
-  $('rollLbl').textContent=R.on?(audioPlaying()?'Com a música':(S.read==='page'?'Virando…':'Rolando')):(S.read==='page'?'Virar página':'Rolagem');
+  $('rollLbl').textContent=R.on?(audioPlaying()?'Com a música':'Virando…'):'Virar página';
   $('play').textContent=audio.paused?'▶':'❚❚';
   stageAuto();
 }
@@ -538,24 +568,17 @@ function startLoop(){if(!R.raf){R.last=performance.now();R.raf=requestAnimationF
 function frame(now){
   R.raf=0;if(!R.on)return;
   var dt=Math.min(.25,(now-R.last)/1000);R.last=now;var k=sp()/100,D=dur();
-  if(PG.on){
-    if(audioPlaying())R.t=audio.currentTime*k+R.off;else R.t+=dt*k;
-    var p=pageAt(R.t);if(p!==R.lastP){R.lastP=p;if(p!==PG.p){PG.p=p;showPage()}}
-    if(!audioPlaying()&&R.t>=D){autoOff();return}
-  }else{
-    var max=document.documentElement.scrollHeight-window.innerHeight;
-    if(max>0){R.acc+=max/D*k*dt;var px=Math.floor(R.acc);if(px>=1){window.scrollBy(0,px);R.acc-=px}
-      if(!audioPlaying()&&window.scrollY>=max-1){autoOff();return}}
-  }
+  if(audioPlaying())R.t=audio.currentTime*k+R.off;else R.t+=dt*k;
+  var p=pageAt(R.t);
+  if(p!==R.lastP){R.lastP=p;if(p!==PG.p){PG.p=p;showPage(false)}}
+  if(!audioPlaying()&&R.t>=D){autoOff();return}
   R.raf=requestAnimationFrame(frame);
 }
 function autoOn(){
-  R.on=true;R.acc=0;R.viaMusic=audioPlaying();var k=sp()/100;
-  if(PG.on){
-    var cur=audioPlaying()?audio.currentTime*k+R.off:R.t;
-    if(pageAt(cur)===PG.p){R.t=cur}else{var tt=PG.frac[PG.p]*dur()+0.01;R.t=tt;R.off=audioPlaying()?tt-audio.currentTime*k:0}
-    R.lastP=PG.p;
-  }else if(window.scrollY>=document.documentElement.scrollHeight-window.innerHeight-2){window.scrollTo(0,0)}
+  R.on=true;R.viaMusic=audioPlaying();var k=sp()/100;
+  var cur=audioPlaying()?audio.currentTime*k+R.off:R.t;
+  if(pageAt(cur)===PG.p){R.t=cur}else{var tt=PG.frac[PG.p]*dur()+0.01;R.t=tt;R.off=audioPlaying()?tt-audio.currentTime*k:0}
+  R.lastP=PG.p;
   startLoop();setRollUI();
 }
 function autoOff(){R.on=false;R.viaMusic=false;setRollUI()}
@@ -571,14 +594,13 @@ audio.addEventListener('ended',function(){if(R.on)autoOff();else setRollUI()});
 audio.addEventListener('error',function(){if(audio._want){toast('Áudio não encontrado: '+src(song()),2600);audio._want=false}setRollUI()});
 function updTime(){var d=dur();$('time').textContent=fmt(audio._sid===song().id?audio.currentTime:0)+' / '+fmt(d);if(document.activeElement!==$('seek'))$('seek').value=d?Math.round((audio.currentTime/d)*1000):0}
 function syncToAudio(){
-  R.off=0;if(!PG.on)return;
-  var t=audio.currentTime*(sp()/100);R.t=t;var p=pageAt(t);R.lastP=p;PG.p=p;showPage();
+  R.off=0;var t=audio.currentTime*(sp()/100);R.t=t;var p=pageAt(t);R.lastP=p;PG.p=p;showPage(false);
 }
 function playToggle(){
   loadAudio();
   if(audio.paused){
     audio._want=true;
-    if(PG.on&&audio.currentTime<0.5){R.off=0;R.t=0;R.lastP=0;PG.p=0;showPage()}
+    if(audio.currentTime<0.5){R.off=0;R.t=0;R.lastP=0;PG.p=0;showPage(false)}
     var pr=audio.play();if(pr&&pr.catch)pr.catch(function(){toast('Não consegui tocar o áudio: '+src(song()),2600);if(R.on&&R.viaMusic)autoOff()});
     autoOn();
   }else{audio.pause();if(R.on)autoOff()}
@@ -594,7 +616,7 @@ function go(i){
   if(i<0||i>=SONGS.length)return;
   var wasPlaying=!audio.paused;audio.pause();R.on=false;R.viaMusic=false;metroStop();
   S.i=i;LS.set('v14song',String(i));audio._sid=null;audio.removeAttribute('src');
-  window.scrollTo(0,0);PG.p=0;R.t=0;R.off=0;R.lastP=0;render();loadAudio();updTime();
+  PG.p=0;R.t=0;R.off=0;R.lastP=0;render();loadAudio();updTime();
   if(wasPlaying)toast(song().title,900);
 }
 function holdNav(btn,dir){
@@ -658,8 +680,7 @@ document.addEventListener('keydown',function(e){
   var fw=['PageDown','ArrowDown','ArrowRight','Enter'],bk=['PageUp','ArrowUp','ArrowLeft'];
   if(fw.indexOf(k)<0&&bk.indexOf(k)<0)return;
   e.preventDefault();
-  if(PG.on){setPage(PG.p+(fw.indexOf(k)>=0?1:-1),true);stageAuto();return}
-  R.on?autoOff():autoOn();
+  setPage(PG.p+(fw.indexOf(k)>=0?1:-1),true);stageAuto();
 });
 
 /* ---------- BPM / METRÔNOMO ---------- */
